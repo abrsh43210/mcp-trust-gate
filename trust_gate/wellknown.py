@@ -177,3 +177,14 @@ class WellknownClient:
                 if c.package == package:
                     return c
         return None
+
+    def find_endpoint(self, url: str) -> Candidate | None:
+        """The Wellknown record whose primary endpoint is this URL."""
+        from urllib.parse import urlparse
+
+        host = urlparse(url).hostname or url
+        for q in dict.fromkeys([host, host.split(".")[-2] if host.count(".") >= 1 else host]):
+            for c in self.search(q, protocol="mcp", limit=40):
+                if c.remote_url and c.remote_url.rstrip("/") == url.rstrip("/"):
+                    return c
+        return None

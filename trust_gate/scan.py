@@ -25,10 +25,14 @@ def slug(text: str) -> str:
 
 
 def wellknown_lookup(client: WellknownClient, spec: PackageSpec) -> dict[str, Any] | None:
-    ref = spec.registry_ref
-    if not ref:
-        return None
-    c = client.find_package(ref)
+    if spec.kind == "remote":
+        ref = spec.name
+        c = client.find_endpoint(ref)
+    else:
+        ref = spec.registry_ref
+        if not ref:
+            return None
+        c = client.find_package(ref)
     if not c:
         return {"found": False, "searched_for": ref}
     client.enrich(c)

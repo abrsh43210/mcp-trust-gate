@@ -52,6 +52,10 @@ class PackageSpec:
             return cls("pypi", body[5:], args)
         if body.startswith("dir:"):
             return cls("dir", body[4:], args)
+        if body.startswith("remote:"):
+            body = body[7:]
+        if body.startswith(("https://", "http://")):
+            return cls("remote", body, [])
         if body.startswith("@") or "/" not in body:
             return cls("npm", body, args)  # bare names default to npm, like npx
         raise ValueError(f"unknown package spec: {spec}")
@@ -68,6 +72,8 @@ class PackageSpec:
         return None
 
     def __str__(self) -> str:
+        if self.kind == "remote":
+            return self.name
         return f"{self.kind}:{self.name}" + (f"#{','.join(self.args)}" if self.args else "")
 
 
@@ -294,4 +300,9 @@ def run_local(spec: PackageSpec | str, probe_timeout_s: int = PROBE_TIMEOUT_S) -
 
 
 def run(spec: PackageSpec | str, local: bool = False) -> dict[str, Any]:
+    spec = PackageSpec.parse(spec) if isinstance(spec, str) else spec
+    if spec.kind == "remote":
+        from .remote import run_remote
+
+        return run_remote(spec.name, allow_private=os.environ.get("TRUST_GATE_ALLOW_PRIVATE_HTTP") == "1")
     return run_local(spec) if local else asyncio.run(run_in_box(spec))

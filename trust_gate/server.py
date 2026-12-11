@@ -65,21 +65,22 @@ def create_server(store: Store | None = None, wellknown: WellknownClient | None 
             if c.transport.startswith("package_"):
                 d["note"] = "Runs locally from a package; Wellknown has no observed tool list. Use scan_server before connecting."
             elif c.transport == "remote":
-                d["note"] = "Remote endpoint; Trust Gate sandbox scans cover npm/pypi packages only for now."
+                d["note"] = "Remote endpoint: scan_server reads its tools over HTTP (no credentials); it is not sandboxed."
             out.append(d)
         return {"need": need, "candidates": out}
 
     @mcp.tool()
     async def scan_server(target: str) -> dict[str, Any]:
         """Test-run an MCP server in a BoxLite micro-VM and score its tools. `target` is a package
-        (npm:@scope/name, pypi:name) or a Wellknown handle. Writes a report and an audit line."""
+        (npm:@scope/name, pypi:name), an https:// MCP endpoint (tools read over HTTP, not sandboxed)
+        or a Wellknown handle. Writes a report and an audit line."""
         spec = target
         if ":" not in target and not target.startswith("@"):
             rec = await asyncio.to_thread(wk.get_agent, target)
-            pkgs = [e["url"] for e in (rec.get("declared") or {}).get("endpoints") or []
-                    if str(e.get("url", "")).startswith(("npm:", "pypi:"))]
+            eps = [str(e.get("url", "")) for e in (rec.get("declared") or {}).get("endpoints") or []]
+            pkgs = [u for u in eps if u.startswith(("npm:", "pypi:"))] or [u for u in eps if u.startswith("https://")]
             if not pkgs:
-                return {"error": f"Wellknown record {target} has no npm/pypi package to scan"}
+                return {"error": f"Wellknown record {target} has no npm/pypi package or https endpoint to scan"}
             spec = pkgs[0]
         rep = await asyncio.to_thread(scan_mod.scan_one, spec, wk, False, runner)
         scan_id = store.save_report(rep)

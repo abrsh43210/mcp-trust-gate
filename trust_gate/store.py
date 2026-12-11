@@ -146,6 +146,11 @@ def install_config(rep: dict[str, Any]) -> dict[str, Any]:
     elif spec.kind == "pypi":
         pinned = f"{rep['package']}=={version}" if version else rep["package"]
         entry = {"command": "uvx", "args": ["--from", pinned, *(spec.args or [rep["package"]])]}
+    elif spec.kind == "remote":
+        from urllib.parse import urlparse
+
+        name = (urlparse(spec.name).hostname or "remote").replace(".", "-")
+        entry = {"type": "http", "url": spec.name}
     else:
         entry = {"command": "node", "args": [str(Path(spec.name).resolve() / (spec.args[0] if spec.args else "index.js"))]}
     return {"mcpServers": {name: entry}}
