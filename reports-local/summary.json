@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "spec": "npm:@modelcontextprotocol/server-everything#stdio",
+      "tools": 13,
+      "score": 65,
+      "verdict": "review",
+      "findings": 1,
+      "network": "outbound allow-list: registry.npmjs.org",
+      "wellknown": "everything"
+    },
+    {
+      "spec": "npm:@modelcontextprotocol/server-memory",
+      "tools": 9,
+      "score": 100,
+      "verdict": "safe",
+      "findings": 0,
+      "network": "outbound allow-list: registry.npmjs.org",
+      "wellknown": "modelcontextprotocol-memory"
+    },
+    {
+      "spec": "dir:fixtures/poisoned-server",
+      "tools": 2,
+      "score": 0,
+      "verdict": "block",
+      "findings": 6,
+      "network": "disabled (no guest network interface)",
+      "wellknown": null
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "detail": "3 record(s) verified"
+  }
+}
