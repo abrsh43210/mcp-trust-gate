@@ -1,7 +1,7 @@
 """Test-run an MCP server inside a BoxLite micro-VM and read its tool surface.
 
 Spec forms:
-  npm:@scope/name[@version][#arg1,arg2]   -> node:22-slim, `npm install -g`, then `npx -y`
+  npm:@scope/name[@version][#arg1,arg2]   -> node:24-slim, `npm install -g`, then `npx -y`
   pypi:name[==version][#command,arg1]     -> python:3.12-slim, `pip install`, command defaults to the name
   dir:path/to/server[#entry.js]           -> local folder mounted read-only, run with node (or python for .py),
                                              with the guest network removed entirely
@@ -21,7 +21,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-NODE_IMAGE = "node:22-slim"
+NODE_IMAGE = "node:24-slim"  # current MCP packages need node >=24; on 22 npm silently picks an old version
 PYTHON_IMAGE = "python:3.12-slim"
 NPM_HOSTS = ["registry.npmjs.org"]
 PYPI_HOSTS = ["pypi.org", "files.pythonhosted.org"]
