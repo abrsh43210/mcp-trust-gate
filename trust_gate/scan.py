@@ -52,6 +52,15 @@ def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False
     wk = report.get("wellknown") or {}
     declared = wk.get("declared_tools") or wk.get("observed_tools")
     findings = checks.scan_tools(tools, declared)
+    findings.extend(checks.check_network_behaviour(probe, report["run"].get("offline_probe"), report["run"].get("allow_net")))
+    off = report["run"].get("offline_probe")
+    if off is not None:
+        report["behaviour"] = {
+            "online_tools": len(tools), "offline_tools": len(off.get("tools") or []), "offline_ok": off.get("ok"),
+            "same_surface": checks.surface_hash(tools) == checks.surface_hash(off.get("tools") or []),
+            "network_attempts": checks.network_attempts((probe.get("stderr") or "") + "\n" + (off.get("stderr") or ""),
+                                                        report["run"].get("allow_net")),
+        }
     if not probe.get("ok"):
         findings.append({"rule": "probe_failed", "severity": "high", "tool": None, "evidence": str(probe.get("error"))[:300]})
     report["package"] = bare_name(spec) if spec.kind != "dir" else str(spec)
@@ -88,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         r = rep["result"]
         line = {"spec": rep["spec"], "tools": rep["tool_count"], "score": r["score"], "verdict": r["verdict"],
                 "findings": len(rep["findings"]), "network": rep["run"].get("network"),
+                "offline_same_surface": (rep.get("behaviour") or {}).get("same_surface"),
                 "wellknown": (rep.get("wellknown") or {}).get("handle")}
         summary.append(line)
         print(json.dumps(line), flush=True)

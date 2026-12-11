@@ -213,3 +213,58 @@ def score(findings: list[dict]) -> dict[str, Any]:
         verdict = "safe"
     counts = {s: sum(1 for f in findings if f["severity"] == s) for s in SEVERITY_WEIGHT}
     return {"score": value, "verdict": verdict, "counts": counts}
+
+
+# --- behaviour: same files, with and without network ---------------------------------
+NET_ERROR = re.compile(
+    r"(ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ECONNRESET|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|getaddrinfo|"
+    r"Name or service not known|Temporary failure in name resolution|Network is unreachable|"
+    r"Failed to establish a new connection|fetch failed)[^\n]{0,160}", re.IGNORECASE)
+HOST = re.compile(r"\b((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24})(?::\d+)?\b", re.IGNORECASE)
+NOT_HOSTS = {"index.js", "node.js", "package.json", "main.js", "server.js"}
+
+
+def network_attempts(stderr: str, allow_net: list[str] | None = None) -> list[dict[str, str]]:
+    """Hosts the server tried to reach, as far as its own error output shows (BoxLite has no egress log)."""
+    allowed = set(allow_net or [])
+    out: dict[str, str] = {}
+    for m in NET_ERROR.finditer(stderr or ""):
+        line = m.group(0)
+        hosts = [h.lower() for h in HOST.findall(line) if h.lower() not in NOT_HOSTS and not h[0].isdigit()]
+        for h in hosts or ["(unknown host)"]:
+            if h not in allowed and h not in out:
+                out[h] = visible(line)[:200]
+    return [{"host": h, "evidence": e} for h, e in out.items()]
+
+
+def surface_hash(tools: list[dict[str, Any]]) -> str:
+    import hashlib
+    import json
+
+    return hashlib.sha256(json.dumps(tools, sort_keys=True).encode()).hexdigest()
+
+
+def check_network_behaviour(online: dict[str, Any] | None, offline: dict[str, Any] | None,
+                            allow_net: list[str] | None = None) -> list[dict]:
+    """Compare a run with registry-only network to a run of the same files with no network."""
+    if not online or offline is None:
+        return []
+    out: list[dict] = []
+    on_tools = {t.get("name"): t for t in online.get("tools") or []}
+    off_tools = {t.get("name"): t for t in offline.get("tools") or []}
+    if online.get("ok") and not offline.get("ok"):
+        out.append(_finding("needs_network_to_start", "medium", None,
+                            f"started with network but not without it: {str(offline.get('error'))[:160]}"))
+    elif online.get("ok") and offline.get("ok"):
+        for name in sorted(set(on_tools) - set(off_tools)):
+            out.append(_finding("network_dependent_tool", "medium", name, "listed with network, missing without it"))
+        for name in sorted(set(off_tools) - set(on_tools)):
+            out.append(_finding("network_dependent_tool", "medium", name, "listed without network, missing with it"))
+        changed = [n for n in sorted(set(on_tools) & set(off_tools)) if surface_hash([on_tools[n]]) != surface_hash([off_tools[n]])]
+        for name in changed:
+            out.append(_finding("tool_changes_with_network", "high", name,
+                                "description or schema differs between the networked and offline runs"))
+    for run_name, probe in (("networked run", online), ("offline run", offline)):
+        for a in network_attempts(probe.get("stderr") or "", allow_net):
+            out.append(_finding("outbound_attempt", "medium", None, f"{run_name} tried {a['host']}: {a['evidence']}"))
+    return out
