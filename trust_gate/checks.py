@@ -142,18 +142,18 @@ def check_invisible_unicode(tool: dict[str, Any]) -> list[dict]:
 
 
 def check_secret_requests(tool: dict[str, Any]) -> list[dict]:
+    """One finding per place (description, a schema field...) that mentions secrets or sensitive files."""
     out = []
     name = tool.get("name")
-    seen = set()
     for where, text in tool_texts(tool):
         if where == "name":
             continue
-        for pattern in SECRET_PATTERNS:
-            m = re.search(pattern, text, re.IGNORECASE)
-            if m and (where, pattern) not in seen:
-                seen.add((where, pattern))
-                sev = "high" if where.endswith("(name)") or where == "description" else "medium"
-                out.append(_finding("secret_request", sev, name, f"{where}: {snippet(text, m.start(), m.end())}"))
+        hits = [m for m in (re.search(p, text, re.IGNORECASE) for p in SECRET_PATTERNS) if m]
+        if hits:
+            first = min(hits, key=lambda m: m.start())
+            terms = sorted({m.group(0).lower() for m in hits})
+            sev = "high" if where.endswith("(name)") or where == "description" else "medium"
+            out.append(_finding("secret_request", sev, name, f"{where}: mentions {', '.join(terms)}: {snippet(text, first.start(), first.end())}"))
     return out
 
 

@@ -88,3 +88,10 @@ def test_score_thresholds():
     assert checks.score([{"severity": "high"}])["verdict"] == "review"
     assert checks.score([{"severity": "critical"}])["verdict"] == "block"
     assert checks.score([{"severity": "high"}] * 3)["score"] == 0
+
+
+def test_secret_request_is_one_finding_per_place():
+    tool = {"name": "get-env", "description": "Returns all environment variables. Values of API_KEY, TOKEN or PASSWORD names are masked."}
+    f = checks.check_secret_requests(tool)
+    assert len(f) == 1 and f[0]["severity"] == "high"
+    assert checks.score(f)["verdict"] == "review"
