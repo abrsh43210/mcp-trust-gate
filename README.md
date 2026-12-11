@@ -19,7 +19,7 @@ Wellknown (find)  ->  BoxLite micro-VM (install + start, stdio initialize + tool
                   ->  checks (hidden instructions, invisible Unicode, secret requests,
                       tool shadowing, long descriptions, declared vs observed tools)
                   ->  score 0-100 + verdict SAFE / REVIEW / BLOCK, with evidence
-                  ->  human approval (MCP elicitation, or `trust-gate approve` in a terminal)
+                  ->  human approval (MCP elicitation, the local approvals page, or `trust-gate approve`)
                   ->  pinned client config, only for the approved version and tool surface
            every step  ->  hash-chained audit log (each line carries the previous line's hash)
 ```
@@ -38,7 +38,7 @@ Wellknown (find)  ->  BoxLite micro-VM (install + start, stdio initialize + tool
 | `find_servers(need, limit)` | Looks the need up on Wellknown and returns candidates with Wellknown's status. Package servers are marked "scan before use". |
 | `scan_server(target)` | Takes an npm or PyPI package or a Wellknown handle. Scans it in BoxLite and returns `scan_id`, score, verdict and findings. |
 | `get_report(scan_id)` | Returns the full report. |
-| `request_connection(scan_id)` | Refuses BLOCK. Otherwise it asks the human through MCP elicitation (score, top findings, exact config). If the client can't show elicitation, it creates a pending request for `trust-gate approve`. |
+| `request_connection(scan_id)` | Refuses BLOCK. Otherwise it asks the human through MCP elicitation (score, top findings, exact config). If the client can't show elicitation (Claude Desktop today), it creates a pending request: the human approves it in the approvals page or with `trust-gate approve`. |
 | `get_connection_config(scan_id)` | Returns the ready-to-paste `mcpServers` entry, pinned to the version. It only does this when a matching human approval exists. |
 | `audit_log(limit)` | Returns recent audit records and the chain check. |
 
@@ -53,6 +53,7 @@ pip install -e ".[sandbox]"
 trust-gate scan npm:@modelcontextprotocol/server-memory     # scan by hand
 trust-gate pending                                          # requests waiting for you
 trust-gate approve req_1a2b3c4d                             # or: trust-gate deny ...
+trust-gate approvals-ui                                     # or decide in your browser
 trust-gate audit verify
 ```
 
@@ -69,6 +70,23 @@ To add it to **Claude Desktop** (`claude_desktop_config.json`):
 ```
 
 On Windows with WSL, use `"command": "wsl"` and `"args": ["-d", "Ubuntu-24.04", "--", "/root/trustgate/bin/trust-gate", "serve"]`.
+
+### Approvals page
+
+`trust-gate approvals-ui` starts a small web page on `127.0.0.1` only (port 8765, or a free one if that's taken) and prints a one-time link. Each pending request shows the server, version, score, verdict, top findings with evidence, and the exact config the agent will get. You approve or deny it, with an optional note, and the decision goes into the same audit log with `via: "web-ui"`. Press Ctrl+C to stop it.
+
+![Approvals page](docs/img/approvals-ui.png)
+
+- The link's token is swapped for an `HttpOnly`, `SameSite=Strict` cookie. Without it the page shows nothing.
+- Each POST needs a per-session CSRF token and a matching `Origin`. Any `Host` other than `127.0.0.1`/`localhost` on that port is refused, which stops DNS-rebinding tricks.
+- Everything from a scanned server is HTML-escaped, and a strict Content-Security-Policy allows no scripts at all.
+- The Approve button is disabled for BLOCK, and the server refuses it anyway.
+
+On Windows, run it inside WSL and open the link in your normal browser (WSL2 forwards `127.0.0.1`):
+
+```powershell
+wsl -d Ubuntu-24.04 -u root -- /root/trustgate/bin/trust-gate approvals-ui
+```
 
 Data lives in `~/.trust-gate`; set `TRUST_GATE_HOME` to change that. Set `WELLKNOWN_API_KEY` to raise Wellknown's rate limit.
 
@@ -103,6 +121,7 @@ The tests drive the MCP server in-process with a real MCP client session. The sa
 - There's a config after approval.
 - A new version or changed tools void an approval.
 - An elicitation decline is logged.
+- The approvals page needs its token, CSRF token and right Origin/Host; it escapes server text, refuses BLOCK and writes `web-ui` audit lines.
 - A tampered audit line is detected.
 
 ## Partner tech

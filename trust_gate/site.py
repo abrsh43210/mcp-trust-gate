@@ -99,7 +99,7 @@ FLOW = """
   <span class="step">BoxLite micro-VM: install + tools/list<br><small>registry-only network</small></span><span class="arrow">&rarr;</span>
   <span class="step">Same files again, no network</span><span class="arrow">&rarr;</span>
   <span class="step">Checks &rarr; score &rarr; verdict</span><span class="arrow">&rarr;</span>
-  <span class="step h">Human decides<br><small>MCP elicitation or <code>trust-gate approve</code></small></span><span class="arrow">&rarr;</span>
+  <span class="step h">Human decides<br><small>MCP elicitation, approvals page<br>or <code>trust-gate approve</code></small></span><span class="arrow">&rarr;</span>
   <span class="step">Config pinned to the approved version</span>
 </div>
 <div class="note">The agent has no tool that approves. BLOCK can't be approved. An approval stops counting when the version or the

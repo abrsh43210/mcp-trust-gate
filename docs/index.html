@@ -33,7 +33,7 @@ footer{margin-top:40px;color:#59636e;font-size:13px}
   <span class="step">BoxLite micro-VM: install + tools/list<br><small>registry-only network</small></span><span class="arrow">&rarr;</span>
   <span class="step">Same files again, no network</span><span class="arrow">&rarr;</span>
   <span class="step">Checks &rarr; score &rarr; verdict</span><span class="arrow">&rarr;</span>
-  <span class="step h">Human decides<br><small>MCP elicitation or <code>trust-gate approve</code></small></span><span class="arrow">&rarr;</span>
+  <span class="step h">Human decides<br><small>MCP elicitation, approvals page<br>or <code>trust-gate approve</code></small></span><span class="arrow">&rarr;</span>
   <span class="step">Config pinned to the approved version</span>
 </div>
 <div class="note">The agent has no tool that approves. BLOCK can't be approved. An approval stops counting when the version or the
@@ -132,6 +132,6 @@ tool surface changes. Every scan, request, decision and config handed out goes i
 <h2>Audit chain</h2>
 <div class="card"><table><tr><th>Log</th><th>Status</th><th>Detail</th></tr><tr><td><code>reports-ci/audit.jsonl</code></td><td class='ok'>verified</td><td>4 record(s) verified</td></tr><tr><td><code>reports-local/audit.jsonl</code></td><td class='ok'>verified</td><td>4 record(s) verified</td></tr></table>
 <div class="note">Each line stores the SHA-256 of the line before it. Editing or deleting any line breaks the chain from that point.</div></div>
-<footer>Built 2026-12-11 18:53 UTC from reports-ci, reports-local. Partner tech: Wellknown (discovery), BoxLite (micro-VM sandbox).
+<footer>Built 2026-12-11 20:12 UTC from reports-ci, reports-local. Partner tech: Wellknown (discovery), BoxLite (micro-VM sandbox).
 Text shown from scanned servers is untrusted and displayed as data.</footer>
 </main></body></html>
