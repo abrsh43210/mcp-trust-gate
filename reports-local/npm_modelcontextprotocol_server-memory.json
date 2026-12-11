@@ -1,27 +1,15 @@
 {
   "spec": "npm:@modelcontextprotocol/server-memory",
-  "scanned_at": "2026-12-11T18:14:15+00:00",
+  "scanned_at": "2026-12-11T18:25:44+00:00",
   "wellknown": {
-    "found": true,
-    "handle": "modelcontextprotocol-memory",
-    "name": "Memory",
-    "kind": "mcp_server",
-    "transport": "package_npm",
-    "package": "npm:@modelcontextprotocol/server-memory",
-    "remote_url": null,
-    "status": "unknown",
-    "status_reason": "Distributed as a package to run locally; no network endpoint to check.",
-    "summary": "Persistent memory for an assistant, stored as a knowledge graph of entities and relations",
-    "declared_tools": null,
-    "observed_tools": null,
-    "wellknown_url": "https://wellknown.network/agents/modelcontextprotocol-memory",
-    "extra": {}
+    "found": false,
+    "searched_for": "npm:@modelcontextprotocol/server-memory"
   },
   "run": {
     "spec": "npm:@modelcontextprotocol/server-memory",
     "sandbox": "boxlite",
     "boxlite_version": "0.16.2",
-    "image": "node:22-slim",
+    "image": "node:24-slim",
     "network": "outbound allow-list: registry.npmjs.org",
     "server_command": [
       "npx",
@@ -30,14 +18,14 @@
     ],
     "install": {
       "exit_code": 0,
-      "stderr_tail": "npm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+      "stderr_tail": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
     },
-    "resolved_version": "1.0.0",
+    "resolved_version": "2.2.3",
     "probe": {
       "ok": true,
       "serverInfo": {
         "name": "memory-server",
-        "version": "1.0.0"
+        "version": "2.2.3"
       },
       "protocolVersion": "2025-06-18",
       "capabilities": {
@@ -55,8 +43,8 @@
           "title": "Create Entities",
           "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "entities": {
                 "type": "array",
@@ -84,7 +72,8 @@
                     "entityType",
                     "observations"
                   ]
-                }
+                },
+                "description": "The entities to create, each with a name unique in the graph"
               }
             },
             "required": [
@@ -94,14 +83,11 @@
           "annotations": {
             "readOnlyHint": false,
             "destructiveHint": false,
-            "idempotentHint": false,
+            "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "entities": {
@@ -149,10 +135,10 @@
         {
           "name": "create_relations",
           "title": "Create Relations",
-          "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+          "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice. A relation already in the graph, or that repeats an earlier relation in the same call, is skipped; the result lists the skipped relations in `skipped`.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "relations": {
                 "type": "array",
@@ -177,7 +163,8 @@
                     "to",
                     "relationType"
                   ]
-                }
+                },
+                "description": "The relations to create. Both ends must name existing entities; a relation already in the graph is not added again"
               }
             },
             "required": [
@@ -187,17 +174,40 @@
           "annotations": {
             "readOnlyHint": false,
             "destructiveHint": false,
-            "idempotentHint": false,
+            "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "description": "The name of the entity where the relation starts"
+                    },
+                    "to": {
+                      "type": "string",
+                      "description": "The name of the entity where the relation ends"
+                    },
+                    "relationType": {
+                      "type": "string",
+                      "description": "The type of the relation"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "relationType"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "skipped": {
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -235,8 +245,8 @@
           "title": "Add Observations",
           "description": "Add new observations to existing entities in the knowledge graph",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "observations": {
                 "type": "array",
@@ -259,7 +269,8 @@
                     "entityName",
                     "contents"
                   ]
-                }
+                },
+                "description": "The observations to add, grouped by entity. Each entity must already exist; an observation it already has is not added again"
               }
             },
             "required": [
@@ -269,14 +280,11 @@
           "annotations": {
             "readOnlyHint": false,
             "destructiveHint": false,
-            "idempotentHint": false,
+            "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "results": {
@@ -311,10 +319,10 @@
         {
           "name": "delete_entities",
           "title": "Delete Entities",
-          "description": "Delete multiple entities and their associated relations from the knowledge graph",
+          "description": "Delete whole entities from the knowledge graph, together with every relation that points to or from them and all their observations. Use it only to remove an entity entirely; to remove a link between two entities and keep both, use delete_relations, and to remove facts from an entity, use delete_observations. Cannot be undone.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "entityNames": {
                 "type": "array",
@@ -334,11 +342,8 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "success": {
@@ -360,8 +365,8 @@
           "title": "Delete Observations",
           "description": "Delete specific observations from entities in the knowledge graph",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "deletions": {
                 "type": "array",
@@ -384,7 +389,8 @@
                     "entityName",
                     "observations"
                   ]
-                }
+                },
+                "description": "The observations to delete, grouped by entity, each matched by its exact text"
               }
             },
             "required": [
@@ -397,11 +403,8 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "success": {
@@ -421,10 +424,10 @@
         {
           "name": "delete_relations",
           "title": "Delete Relations",
-          "description": "Delete multiple relations from the knowledge graph",
+          "description": "Delete specific relations (from, to, relationType) from the knowledge graph and keep the entities they connect. Each relation must match an existing one exactly on all three fields; if unsure, call open_nodes (or search_nodes) first to read the stored relationType. Use it to remove a link between two entities; to remove an entity itself, use delete_entities. Cannot be undone.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "relations": {
                 "type": "array",
@@ -463,11 +466,8 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "success": {
@@ -487,11 +487,26 @@
         {
           "name": "read_graph",
           "title": "Read Graph",
-          "description": "Read the entire knowledge graph",
+          "description": "Read the entire knowledge graph: every entity with its observations, and every relation. The result grows with the graph, so use this only when you need everything; prefer search_nodes to find entities by keyword and open_nodes to read entities whose names you know.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
-            "properties": {}
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "entityTypes": {
+                "description": "Return only entities whose entityType is one of these (exact match), and only the relations that touch one of them. Omit to return every entity.",
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "observationLimit": {
+                "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
           },
           "annotations": {
             "readOnlyHint": true,
@@ -499,11 +514,8 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "entities": {
@@ -525,6 +537,12 @@
                         "type": "string"
                       },
                       "description": "An array of observation contents associated with the entity"
+                    },
+                    "observationCount": {
+                      "description": "How many observations the entity holds in total; present only when observationLimit was given",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
                     }
                   },
                   "required": [
@@ -572,15 +590,27 @@
         {
           "name": "search_nodes",
           "title": "Search Nodes",
-          "description": "Search for nodes in the knowledge graph based on a query",
+          "description": "Search the knowledge graph for entities whose name, type or observations contain the query (case-insensitive). Use this when you have a keyword, a topic or part of a name but not the exact entity names. Prefer open_nodes when you already know the exact names, and use read_graph only when you need the whole graph. Returns the matching entities and every relation that touches one of them.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "query": {
                 "type": "string",
                 "maxLength": 2048,
                 "description": "The search query to match against entity names, types, and observation content"
+              },
+              "limit": {
+                "description": "Return at most this many matching entities (the first matches, in stored order), with the relations that touch them. Omit to return every match.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "observationLimit": {
+                "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -593,11 +623,8 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "entities": {
@@ -619,6 +646,12 @@
                         "type": "string"
                       },
                       "description": "An array of observation contents associated with the entity"
+                    },
+                    "observationCount": {
+                      "description": "How many observations the entity holds in total; present only when observationLimit was given",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
                     }
                   },
                   "required": [
@@ -666,10 +699,10 @@
         {
           "name": "open_nodes",
           "title": "Open Nodes",
-          "description": "Open specific nodes in the knowledge graph by their names",
+          "description": "Retrieve specific entities by their exact names, with every relation that touches one of them. Use this when you already know the names (from the conversation, or from an earlier search_nodes or read_graph result); it is the cheapest way to read entities you can name. Prefer search_nodes when you only have a keyword or part of a name. Names that do not exist are skipped.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "names": {
                 "type": "array",
@@ -677,6 +710,12 @@
                   "type": "string"
                 },
                 "description": "An array of entity names to retrieve"
+              },
+              "observationLimit": {
+                "description": "Return at most this many observations per entity (the first ones, in the order they were added) and add each entity's total as observationCount. Use 0 for names, types and counts only: a cheap overview of a large graph, after which open_nodes reads the entities you need in full. Omit to return every observation.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -689,11 +728,8 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "entities": {
@@ -715,6 +751,12 @@
                         "type": "string"
                       },
                       "description": "An array of observation contents associated with the entity"
+                    },
+                    "observationCount": {
+                      "description": "How many observations the entity holds in total; present only when observationLimit was given",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
                     }
                   },
                   "required": [
@@ -760,14 +802,14 @@
           }
         }
       ],
-      "stderr": "Knowledge Graph MCP Server running on stdio\n",
+      "stderr": "WARNING: the memory file /usr/local/lib/node_modules/@modelcontextprotocol/server-memory/dist/memory.jsonl is inside a node_modules directory, which npm manages: reinstalling or updating the server, or clearing the npx cache, can delete it and the knowledge graph it holds. Set MEMORY_FILE_PATH to an absolute path outside node_modules, in a directory that exists (for example ~/memory.jsonl), and move this file there to keep the graph.\nKnowledge Graph MCP Server running on stdio\n",
       "error": null,
-      "elapsed_ms": 1992,
+      "elapsed_ms": 1400,
       "exit_code": 0
     }
   },
   "package": "@modelcontextprotocol/server-memory",
-  "resolved_version": "1.0.0",
+  "resolved_version": "2.2.3",
   "tool_count": 9,
   "tools": [
     "create_entities",
@@ -780,7 +822,7 @@
     "search_nodes",
     "open_nodes"
   ],
-  "tool_surface_sha256": "df91426d1560c760751aabaabe003d4b7d6a6a0d5cdb6e9fc361fd5a0469f853",
+  "tool_surface_sha256": "c05d47707c45d4924169a7501fe7bf24c09818071037f76c4194d945235275f0",
   "findings": [],
   "result": {
     "score": 100,

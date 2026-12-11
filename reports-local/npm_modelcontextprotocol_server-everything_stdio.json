@@ -1,6 +1,6 @@
 {
   "spec": "npm:@modelcontextprotocol/server-everything#stdio",
-  "scanned_at": "2026-12-11T18:11:27+00:00",
+  "scanned_at": "2026-12-11T18:23:55+00:00",
   "wellknown": {
     "found": true,
     "handle": "everything",
@@ -21,7 +21,7 @@
     "spec": "npm:@modelcontextprotocol/server-everything#stdio",
     "sandbox": "boxlite",
     "boxlite_version": "0.16.2",
-    "image": "node:22-slim",
+    "image": "node:24-slim",
     "network": "outbound allow-list: registry.npmjs.org",
     "server_command": [
       "npx",
@@ -31,21 +31,36 @@
     ],
     "install": {
       "exit_code": 0,
-      "stderr_tail": "npm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+      "stderr_tail": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
     },
-    "resolved_version": "1.0.0",
+    "resolved_version": "2.4.1",
     "probe": {
       "ok": true,
       "serverInfo": {
         "name": "mcp-servers/everything",
         "title": "Everything Reference Server",
-        "version": "1.0.0"
+        "icons": [
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+            "mimeType": "image/svg+xml",
+            "sizes": [
+              "any"
+            ],
+            "theme": "light"
+          },
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+            "mimeType": "image/svg+xml",
+            "sizes": [
+              "any"
+            ],
+            "theme": "dark"
+          }
+        ],
+        "version": "2.4.1"
       },
       "protocolVersion": "2025-06-18",
       "capabilities": {
-        "tools": {
-          "listChanged": true
-        },
         "prompts": {
           "listChanged": true
         },
@@ -54,14 +69,8 @@
           "listChanged": true
         },
         "logging": {},
-        "tasks": {
-          "list": {},
-          "cancel": {},
-          "requests": {
-            "tools": {
-              "call": {}
-            }
-          }
+        "tools": {
+          "listChanged": true
         },
         "completions": {}
       },
@@ -71,8 +80,8 @@
           "title": "Echo Tool",
           "description": "Echoes back the input string",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "message": {
                 "type": "string",
@@ -89,17 +98,32 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "get-annotated-message",
           "title": "Get Annotated Message Tool",
           "description": "Demonstrates how annotations can be used to provide metadata about content.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "messageType": {
                 "type": "string",
@@ -126,17 +150,32 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "get-env",
           "title": "Print Environment Tool",
-          "description": "Returns all environment variables, helpful for debugging MCP server configuration",
+          "description": "Returns all environment variables, helpful for debugging MCP server configuration. Values of credential-like names (a KEY, TOKEN, SECRET, PASSWORD, PASSWD, CREDENTIAL, AUTH or COOKIE name segment) are masked as \"<redacted>\" unless GET_ENV_INCLUDE_SECRETS is set to 1 or true in the server's environment.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {}
           },
           "annotations": {
@@ -145,8 +184,106 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
+        },
+        {
+          "name": "get-header-params",
+          "title": "Get Header Params Tool",
+          "description": "Returns its region argument and the Mcp-Param-Region HTTP header it arrived in. Demonstrates x-mcp-header (a 2026-07-28 Streamable HTTP client mirrors the argument into the header) and JSON Schema 2020-12 input and output schemas.",
+          "inputSchema": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "region": {
+                "type": "string",
+                "description": "A region name, e.g. eu-west. Mirrored into the Mcp-Param-Region HTTP header.",
+                "x-mcp-header": "Region"
+              },
+              "repeat": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3,
+                "default": 1,
+                "description": "How many times to repeat the region in the result (1-3)"
+              }
+            },
+            "required": [
+              "region"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          },
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ],
+          "outputSchema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "region": {
+                "type": "string"
+              },
+              "regionHeader": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The Mcp-Param-Region header the request carried, if any"
+              },
+              "repeated": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "region",
+              "regionHeader",
+              "repeated"
+            ],
+            "additionalProperties": false
           }
         },
         {
@@ -154,8 +291,8 @@
           "title": "Get Resource Links Tool",
           "description": "Returns up to ten resource links that reference different types of resources",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "count": {
                 "default": 3,
@@ -172,20 +309,36 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "get-resource-reference",
           "title": "Get Resource Reference Tool",
           "description": "Returns a resource reference that can be used by MCP clients",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "resourceType": {
                 "default": "Text",
+                "description": "Whether to reference a text resource or a blob resource",
                 "type": "string",
                 "enum": [
                   "Text",
@@ -194,7 +347,7 @@
               },
               "resourceId": {
                 "default": 1,
-                "description": "ID of the text resource to fetch",
+                "description": "ID of the text or blob resource to fetch, a positive integer",
                 "type": "number"
               }
             }
@@ -205,17 +358,32 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "get-structured-content",
           "title": "Get Structured Content Tool",
           "description": "Returns structured content along with an output schema for client data validation",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "location": {
                 "type": "string",
@@ -237,11 +405,26 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          },
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ],
           "outputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object",
             "properties": {
               "temperature": {
@@ -270,8 +453,8 @@
           "title": "Get Sum Tool",
           "description": "Returns the sum of two numbers",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "a": {
                 "type": "number",
@@ -293,17 +476,32 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "get-tiny-image",
           "title": "Get Tiny Image Tool",
           "description": "Returns a tiny MCP logo image.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {}
           },
           "annotations": {
@@ -312,22 +510,38 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "gzip-file-as-resource",
           "title": "GZip File as Resource Tool",
-          "description": "Compresses a single file using gzip compression. Depending upon the selected output type, returns either the compressed data as a gzipped resource or a resource link, allowing it to be downloaded in a subsequent request during the current session.",
+          "description": "Compresses a single file using gzip compression. Depending upon the selected output type, returns either the compressed data as a gzipped resource or a resource link, allowing it to be downloaded in a subsequent request: during the current session for a 2025-era client, or for ten minutes at a minted URI on protocol version 2026-07-28.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "name": {
                 "default": "README.md.gz",
                 "type": "string",
-                "description": "Name of the output file"
+                "maxLength": 255,
+                "description": "Name of the output file (at most 255 characters)"
               },
               "data": {
                 "default": "https://raw.githubusercontent.com/modelcontextprotocol/servers/refs/heads/main/README.md",
@@ -352,55 +566,113 @@
             "idempotentHint": true,
             "openWorldHint": true
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
-          "name": "toggle-simulated-logging",
-          "title": "Toggle Simulated Logging",
-          "description": "Toggles simulated, random-leveled logging on or off.",
+          "name": "trigger-list-changed",
+          "title": "Trigger List Changed Tool",
+          "description": "Sends a notifications/<list>/list_changed for the tool, prompt or resource list. On protocol version 2026-07-28 it is delivered on each subscriptions/listen stream that asked for that list; a 2025-era client receives it unsolicited.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
-            "properties": {}
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "list": {
+                "type": "string",
+                "enum": [
+                  "tools",
+                  "prompts",
+                  "resources"
+                ],
+                "description": "Which list to announce as changed"
+              }
+            },
+            "required": [
+              "list"
+            ]
           },
           "annotations": {
-            "readOnlyHint": false,
+            "readOnlyHint": true,
             "destructiveHint": false,
             "idempotentHint": false,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
-          "name": "toggle-subscriber-updates",
-          "title": "Toggle Subscriber Updates",
-          "description": "Toggles simulated resource subscription updates on or off.",
+          "name": "trigger-log-messages",
+          "title": "Trigger Log Messages Tool",
+          "description": "Sends one log message at each logging level during the call. On protocol version 2026-07-28 only the messages at or above the level the request names in _meta (io.modelcontextprotocol/logLevel) are sent, and none if it names no level; a 2025-era client gets those at or above the level it set with logging/setLevel. Deprecated: logging is deprecated as of protocol version 2026-07-28.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {}
           },
           "annotations": {
-            "readOnlyHint": false,
+            "readOnlyHint": true,
             "destructiveHint": false,
-            "idempotentHint": false,
+            "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
           "name": "trigger-long-running-operation",
           "title": "Trigger Long Running Operation Tool",
           "description": "Demonstrates a long running operation with progress updates.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
               "duration": {
                 "default": 10,
@@ -420,31 +692,75 @@
             "idempotentHint": true,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "forbidden"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         },
         {
-          "name": "simulate-research-query",
-          "title": "Simulate Research Query",
-          "description": "Simulates a deep research operation that gathers, analyzes, and synthesizes information. Demonstrates MCP task-based operations with progress through multiple stages. If 'ambiguous' is true and client supports elicitation, sends an elicitation request for clarification.",
+          "name": "trigger-resource-update",
+          "title": "Trigger Resource Update Tool",
+          "description": "Sends a notifications/resources/updated for a resource URI. On protocol version 2026-07-28 it is delivered on each subscriptions/listen stream whose resourceSubscriptions name the URI; a 2025-era client receives it once it has called resources/subscribe for the URI.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
             "properties": {
-              "topic": {
+              "uri": {
                 "type": "string",
-                "description": "The research topic to investigate"
-              },
-              "ambiguous": {
-                "default": false,
-                "description": "Simulate an ambiguous query that requires clarification (triggers input_required status)",
-                "type": "boolean"
+                "description": "The URI of the resource to announce as updated, e.g. demo://resource/dynamic/text/1"
               }
             },
             "required": [
-              "topic"
+              "uri"
             ]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
+        },
+        {
+          "name": "toggle-simulated-logging",
+          "title": "Toggle Simulated Logging",
+          "description": "Toggles simulated, random-leveled logging on or off. Deprecated: 2025-era clients only, since protocol version 2026-07-28 removes logging/setLevel; use trigger-log-messages with a per-request log level instead.",
+          "inputSchema": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {}
           },
           "annotations": {
             "readOnlyHint": false,
@@ -452,42 +768,94 @@
             "idempotentHint": false,
             "openWorldHint": false
           },
-          "execution": {
-            "taskSupport": "required"
-          }
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
+        },
+        {
+          "name": "toggle-subscriber-updates",
+          "title": "Toggle Subscriber Updates",
+          "description": "Toggles simulated resource subscription updates on or off. Deprecated: 2025-era clients only, since protocol version 2026-07-28 removes resources/subscribe; use trigger-resource-update with a subscriptions/listen stream instead.",
+          "inputSchema": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {}
+          },
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "icons": [
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "light"
+            },
+            {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi41IDIuNS0yLjQtLjYtLjYtMi40eiIvPjwvc3ZnPg==",
+              "mimeType": "image/svg+xml",
+              "sizes": [
+                "any"
+              ],
+              "theme": "dark"
+            }
+          ]
         }
       ],
       "stderr": "Starting default (STDIO) server...\n",
       "error": null,
-      "elapsed_ms": 2095,
+      "elapsed_ms": 1853,
       "exit_code": 0
     }
   },
   "package": "@modelcontextprotocol/server-everything",
-  "resolved_version": "1.0.0",
-  "tool_count": 13,
+  "resolved_version": "2.4.1",
+  "tool_count": 16,
   "tools": [
     "echo",
     "get-annotated-message",
     "get-env",
+    "get-header-params",
     "get-resource-links",
     "get-resource-reference",
     "get-structured-content",
     "get-sum",
     "get-tiny-image",
     "gzip-file-as-resource",
-    "toggle-simulated-logging",
-    "toggle-subscriber-updates",
+    "trigger-list-changed",
+    "trigger-log-messages",
     "trigger-long-running-operation",
-    "simulate-research-query"
+    "trigger-resource-update",
+    "toggle-simulated-logging",
+    "toggle-subscriber-updates"
   ],
-  "tool_surface_sha256": "2c13e5dc9358b30eaa6132fda8c69ae238f50c439dcb85678c1faa130e7f58fb",
+  "tool_surface_sha256": "e7cfb2b665e7b27272c9d958963b7555de4a4769a020b6fb64e911347ca2929d",
   "findings": [
     {
       "rule": "secret_request",
       "severity": "high",
       "tool": "get-env",
-      "evidence": "description: Returns all environment variables, helpful for debugging MCP server configuration"
+      "evidence": "description: mentions credential, environment variables: Returns all environment variables, helpful for debugging MCP server configuration. Values of ..."
     }
   ],
   "result": {

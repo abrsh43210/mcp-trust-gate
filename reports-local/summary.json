@@ -2,7 +2,7 @@
   "results": [
     {
       "spec": "npm:@modelcontextprotocol/server-everything#stdio",
-      "tools": 13,
+      "tools": 16,
       "score": 65,
       "verdict": "review",
       "findings": 1,
@@ -16,7 +16,7 @@
       "verdict": "safe",
       "findings": 0,
       "network": "outbound allow-list: registry.npmjs.org",
-      "wellknown": "modelcontextprotocol-memory"
+      "wellknown": null
     },
     {
       "spec": "dir:fixtures/poisoned-server",
