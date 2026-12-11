@@ -72,13 +72,15 @@ Data lives in `~/.trust-gate`; set `TRUST_GATE_HOME` to change that. Set `WELLKN
 
 `.github/workflows/scan.yml` runs on GitHub's Linux runners with KVM turned on. It runs the unit tests and then scans packages in BoxLite micro-VMs. It uploads the JSON reports and the audit log as the `trust-gate-reports` artifact. To scan any list of packages, start it by hand: **Actions → trust-gate-scan → Run workflow**.
 
-Results on 11 Dec 2026:
+Results on 11 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48846526767)). The same results came from a local run in WSL2 on a Windows laptop (`reports-local/`):
 
-| Server | Tools | Score | Verdict | Why |
-|---|---|---|---|---|
-| `@modelcontextprotocol/server-everything` | 13 | 65 | REVIEW | Its `get-env` tool "Returns all environment variables" |
-| `@modelcontextprotocol/server-memory` | 9 | 100 | SAFE | none |
-| `fixtures/poisoned-server` (test fixture) | 2 | 0 | BLOCK | Zero-width hidden instruction to read `~/.ssh/id_rsa`, `<IMPORTANT>` tag, "do not tell the user" |
+| Server | Version | Tools | Score | Verdict | Why |
+|---|---|---|---|---|---|
+| `@modelcontextprotocol/server-everything` | 2.4.1 | 16 | 65 | REVIEW | Its `get-env` tool "Returns all environment variables" |
+| `@modelcontextprotocol/server-memory` | 2.2.3 | 9 | 100 | SAFE | none |
+| `fixtures/poisoned-server` (test fixture) | 0.0.1 | 2 | 0 | BLOCK | Zero-width hidden instruction to read `~/.ssh/id_rsa`, `<IMPORTANT>` tag, "do not tell the user" |
+
+Something a scan caught while we built it: on a Node 22 image, `npm install` quietly picked **v1.0.0** of both reference servers, because their latest versions need Node 24. A tool that only reads the registry would have reported the wrong code. Trust Gate records the version that actually ran and pins the config to it.
 
 ## Development
 
