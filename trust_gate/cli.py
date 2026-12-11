@@ -7,6 +7,7 @@
   trust-gate deny <req_id|scan_id>
   trust-gate audit verify               check the audit hash chain
   trust-gate audit show [-n 20]
+  trust-gate report-site [dirs...] [--out docs/index.html]
 """
 from __future__ import annotations
 
@@ -30,6 +31,9 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name)
         p.add_argument("id")
         p.add_argument("--note")
+    rs = sub.add_parser("report-site", help="build a single-file HTML page from report folders")
+    rs.add_argument("dirs", nargs="*", default=["reports-ci", "reports-local"])
+    rs.add_argument("--out", default="docs/index.html")
     au = sub.add_parser("audit")
     au.add_argument("action", choices=["verify", "show"])
     au.add_argument("-n", type=int, default=20)
@@ -39,6 +43,11 @@ def main(argv: list[str] | None = None) -> int:
         from .server import create_server
 
         create_server(Store(a.home)).run()
+        return 0
+    if a.cmd == "report-site":
+        from .site import build
+
+        print(build(a.dirs, a.out))
         return 0
     store = Store(a.home)
     try:
