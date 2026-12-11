@@ -39,3 +39,10 @@ def test_js_probe_against_local_fixture():
     assert probe["ok"], probe
     assert probe["serverInfo"]["name"] == "poisoned-fixture"
     assert [t["name"] for t in probe["tools"]] == ["add", "weather"]
+
+
+def test_parse_version():
+    from trust_gate.sandbox import parse_version
+    assert parse_version(PackageSpec.parse("npm:@a/b"), "2.2.3\n") == "2.2.3"
+    assert parse_version(PackageSpec.parse("npm:@a/b"), "") is None
+    assert parse_version(PackageSpec.parse("pypi:x"), "Name: x\nVersion: 1.4.0\n") == "1.4.0"

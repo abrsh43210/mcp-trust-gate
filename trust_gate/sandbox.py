@@ -123,7 +123,10 @@ def bare_name(spec: PackageSpec) -> str:
 
 def version_query(spec: PackageSpec) -> list[str] | None:
     if spec.kind == "npm":
-        return ["npm", "ls", "-g", bare_name(spec), "--json", "--depth=0"]
+        # Read the installed package.json directly (npm ls can report a nested or stale version).
+        js = ("const r=require('child_process').execFileSync('npm',['root','-g']).toString().trim();"
+              "console.log(require(r+'/'+process.argv[process.argv.length-1]+'/package.json').version)")
+        return ["node", "-e", js, bare_name(spec)]
     if spec.kind == "pypi":
         return ["pip", "show", bare_name(spec)]
     return None
@@ -132,7 +135,8 @@ def version_query(spec: PackageSpec) -> list[str] | None:
 def parse_version(spec: PackageSpec, out: str) -> str | None:
     try:
         if spec.kind == "npm":
-            return json.loads(out)["dependencies"][bare_name(spec)]["version"]
+            v = out.strip().splitlines()[-1].strip() if out.strip() else ""
+            return v or None
         if spec.kind == "pypi":
             for line in out.splitlines():
                 if line.startswith("Version:"):
