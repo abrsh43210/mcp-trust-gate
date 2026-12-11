@@ -156,6 +156,18 @@ def create_server(store: Store | None = None, wellknown: WellknownClient | None 
         return {"status": "approved", "reason": why, "config": cfg}
 
     @mcp.tool()
+    def get_attestation(scan_id: str) -> dict[str, Any]:
+        """A signed statement of this scan's result (package, version, tool hash, score, verdict, findings
+        summary, scanner and sandbox, audit-chain head). Ed25519, verifiable with the public key it carries.
+        It records what was scanned; it is not an approval to connect."""
+        from .attest import attest
+
+        try:
+            return attest(store, scan_id)
+        except GateError as e:
+            return {"error": str(e)}
+
+    @mcp.tool()
     def audit_log(limit: int = 20) -> dict[str, Any]:
         """Recent audit lines (hash-chained) and whether the chain verifies."""
         ok, bad, detail = store.audit.verify()

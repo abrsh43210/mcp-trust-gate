@@ -161,5 +161,5 @@ def test_no_tool_lets_the_agent_approve(tmp_path):
         async with create_connected_server_and_client_session(srv._mcp_server) as client:
             return [t.name for t in (await client.list_tools()).tools]
     names = anyio.run(go)
-    assert set(names) == {"find_servers", "scan_server", "get_report", "request_connection", "get_connection_config", "audit_log"}
+    assert set(names) == {"find_servers", "scan_server", "get_report", "request_connection", "get_connection_config", "get_attestation", "audit_log"}
     assert not any("approve" in n or "deny" in n for n in names)

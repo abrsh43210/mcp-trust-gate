@@ -55,6 +55,14 @@ def load_dir(d: Path) -> dict[str, Any]:
     return {"name": d.name, "reports": reports, "audit": {"present": audit.path.exists(), "ok": ok, "bad": bad, "detail": detail}}
 
 
+def _badge_uri(res: dict[str, Any]) -> str:
+    import base64
+
+    from .attest import badge_svg
+
+    return "data:image/svg+xml;base64," + base64.b64encode(badge_svg(res.get("score"), res.get("verdict")).encode()).decode()
+
+
 def card(r: dict[str, Any], source: str) -> str:
     res = r.get("result") or {}
     verdict = res.get("verdict", "?")
@@ -83,7 +91,7 @@ def card(r: dict[str, Any], source: str) -> str:
   <div class="top">
     <div><div class="name">{e(r.get('package') or r.get('spec'))}<span class="src">{e(source)}</span></div>
       <div class="meta">version {e(r.get('resolved_version') or '?')} &middot; {e(r.get('tool_count'))} tools &middot; scanned {e(r.get('scanned_at'))}</div></div>
-    <div style="text-align:right"><span class="badge" style="background:{color}">{e(verdict)}</span>
+    <div style="text-align:right"><img alt="Trust Gate badge: {e(res.get('score'))} {e(verdict)}" style="vertical-align:middle;margin-right:8px" src="{_badge_uri(res)}"><span class="badge" style="background:{color}">{e(verdict)}</span>
       <div class="score" style="margin-top:6px">score {e(res.get('score'))}/100 <span class="bar"><i style="width:{int(res.get('score') or 0)}%;background:{color}"></i></span></div></div>
   </div>
   <div class="meta" style="margin-top:8px">{'<br>'.join(lines)}</div>

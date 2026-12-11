@@ -16,6 +16,6 @@ def test_site_escapes_untrusted_text_and_shows_chain(tmp_path):
     out = tmp_path / "site" / "index.html"
     assert cli(["report-site", str(d), "--out", str(out)]) == 0
     page = out.read_text(encoding="utf-8")
-    assert "<script>" not in page and "<img" not in page
+    assert "<script>" not in page and "<img src=x" not in page and "&lt;img src=x onerror=alert(1)&gt;" in page
     assert "&lt;script&gt;" in page and "verified" in page and "How approval works" in page
     assert "http" not in page.split("<body>")[0]  # no external assets in <head>
