@@ -9,6 +9,10 @@
   trust-gate audit verify               check the audit hash chain
   trust-gate audit show [-n 20]
   trust-gate report-site [dirs...] [--out docs/index.html]
+  trust-gate attest <scan_id> [--out file.json]     signed attestation of a scan
+  trust-gate verify-attestation <file> [--key K]    check one (optionally pin the signer)
+  trust-gate badge <scan_id> [--out-dir docs/badges] [--link URL]
+  trust-gate public-key                             the attestation public key
 """
 from __future__ import annotations
 
@@ -37,6 +41,17 @@ def main(argv: list[str] | None = None) -> int:
     rs = sub.add_parser("report-site", help="build a single-file HTML page from report folders")
     rs.add_argument("dirs", nargs="*", default=["reports-ci", "reports-local"])
     rs.add_argument("--out", default="docs/index.html")
+    at = sub.add_parser("attest", help="signed attestation of a scan result")
+    at.add_argument("scan_id")
+    at.add_argument("--out")
+    va = sub.add_parser("verify-attestation")
+    va.add_argument("file")
+    va.add_argument("--key", help="base64url Ed25519 public key you trust")
+    bd = sub.add_parser("badge", help="SVG badge and markdown for a scan")
+    bd.add_argument("scan_id")
+    bd.add_argument("--out-dir", default="docs/badges")
+    bd.add_argument("--link")
+    sub.add_parser("public-key")
     au = sub.add_parser("audit")
     au.add_argument("action", choices=["verify", "show"])
     au.add_argument("-n", type=int, default=20)
@@ -52,6 +67,17 @@ def main(argv: list[str] | None = None) -> int:
 
         serve(Store(a.home), a.port)
         return 0
+    if a.cmd == "verify-attestation":
+        from .attest import verify
+
+        doc = json.loads(open(a.file, encoding="utf-8").read())
+        ok, detail = verify(doc, a.key)
+        b = doc.get("body") or {}
+        print(("VALID: " if ok else "INVALID: ") + detail)
+        print(f"  {(b.get('subject') or {}).get('package')} {(b.get('subject') or {}).get('version')}: "
+              f"{(b.get('result') or {}).get('score')} {str((b.get('result') or {}).get('verdict')).upper()}")
+        print(f"  public key {(doc.get('publicKey') or {}).get('keyId')}: {(doc.get('publicKey') or {}).get('key')}")
+        return 0 if ok else 2
     if a.cmd == "report-site":
         from .site import build
 
@@ -84,6 +110,27 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{rep.get('package')} {rep.get('resolved_version')}: score {r.get('score')}, {str(r.get('verdict')).upper()}, {rep.get('tool_count')} tools")
             rec = store.decide(sid, a.cmd, decided_by=who(), via="cli", note=a.note)
             print(f"{rec['decision']}d by {rec['decided_by']} at {rec['decided_at']}")
+        elif a.cmd == "attest":
+            from .attest import attest
+
+            doc = attest(store, store.resolve_id(a.scan_id))
+            text = json.dumps(doc, indent=2, ensure_ascii=False)
+            if a.out:
+                open(a.out, "w", encoding="utf-8").write(text + "\n")
+                print(f"{a.out}  {doc['body']['subject']['package']}  {doc['body']['result']['score']} "
+                      f"{str(doc['body']['result']['verdict']).upper()}  key {doc['publicKey']['keyId']}")
+            else:
+                print(text)
+        elif a.cmd == "badge":
+            from .attest import write_badge
+
+            path, md = write_badge(store.get_report(store.resolve_id(a.scan_id)), a.out_dir, a.link)
+            print(path)
+            print(md)
+        elif a.cmd == "public-key":
+            from .attest import public_key
+
+            print(json.dumps(public_key(store)))
         elif a.cmd == "audit":
             if a.action == "verify":
                 ok, bad, detail = store.audit.verify()
