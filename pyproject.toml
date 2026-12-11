@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-trust-gate"
+version = "0.1.0"
+description = "Finds MCP servers on Wellknown, test-runs them in BoxLite micro-VMs, scores their safety with proof, and requires a human yes before an agent connects."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Abraham Fikadu" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+sandbox = ["boxlite>=0.16"]
+server = ["mcp>=1.20"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["trust_gate", "trust_gate.drivers"]
+
+[tool.setuptools.package-data]
+"trust_gate.drivers" = ["*.js", "*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

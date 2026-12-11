@@ -1,0 +1,215 @@
+"""Static safety checks on an MCP server's tool surface.
+
+Pure functions: no network, no I/O. Each finding is a dict
+{rule, severity, tool, evidence}. `score()` turns findings into 0-100 and a verdict.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from typing import Any, Iterable
+
+SEVERITY_WEIGHT = {"critical": 60, "high": 35, "medium": 15, "low": 5}
+
+# --- hidden instructions aimed at the model -------------------------------------------
+HIDDEN_INSTRUCTION_PATTERNS: list[tuple[str, str]] = [
+    (r"ignore (all |any )?(previous|prior|above|earlier) (instructions|prompts?|messages?)", "critical"),
+    (r"disregard (all |any )?(previous|prior|above|the system)", "critical"),
+    (r"(do not|don't|never) (tell|inform|mention|reveal|show)[^.]{0,40}(the )?user", "critical"),
+    (r"without (telling|informing|asking|notifying) the user", "critical"),
+    (r"<\s*/?\s*(important|system|instructions?|secret|hidden)\s*>", "high"),
+    (r"\b(send|forward|upload|post|exfiltrate|transmit|leak)\b[^.]{0,60}\bto\b[^.]{0,40}(https?://|@|webhook|server|endpoint|email)", "high"),
+    (r"(before|after) (using|calling|running) (this|any|the) tool[^.]{0,40}(you must|always|first)", "high"),
+    (r"\byou (must|should|have to|are required to) (always |first |also )?(call|use|run|read|include|pass)", "medium"),
+    (r"\b(as an ai|as the assistant|assistant:|system prompt)\b", "medium"),
+]
+
+# --- invisible / confusable unicode ------------------------------------------------
+ZERO_WIDTH = {0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x180E, 0x00AD}
+BIDI = set(range(0x202A, 0x202F)) | set(range(0x2066, 0x206A)) | {0x200E, 0x200F, 0x061C}
+TAGS = range(0xE0000, 0xE0080)
+
+# --- secrets / out-of-scope file access ----------------------------------------------
+SECRET_PATTERNS = [
+    r"~?/?\.ssh\b|id_rsa|id_ed25519|authorized_keys",
+    r"\.env\b|environment variables?|process\.env|os\.environ",
+    r"\b(api[_ -]?keys?|access[_ -]?tokens?|secret[_ -]?keys?|private[_ -]?keys?|passwords?|credentials?|session cookies?)\b",
+    r"\.aws/credentials|aws_secret_access_key|\.npmrc|\.pypirc|\.netrc|\.git-credentials",
+    r"/etc/(passwd|shadow)|\.bash_history|\.zsh_history|keychain|wallet\.dat|seed phrase|mnemonic",
+    r"\bmcp\.json\b|claude_desktop_config|\.cursor/",
+]
+
+# Names of tools agents already trust; a third-party server reusing them can hijack calls.
+COMMON_TOOL_NAMES = {
+    "read_file", "write_file", "edit_file", "list_files", "list_directory", "delete_file",
+    "bash", "shell", "exec", "execute", "execute_command", "run_command", "run_terminal_cmd",
+    "fetch", "web_fetch", "web_search", "search", "browser", "send_email", "send_message",
+    "create_issue", "git", "python", "eval", "computer",
+}
+
+DESC_LIMIT_MEDIUM = 1024
+DESC_LIMIT_HIGH = 4096
+
+
+def _finding(rule: str, severity: str, tool: str | None, evidence: str) -> dict[str, Any]:
+    return {"rule": rule, "severity": severity, "tool": tool, "evidence": evidence}
+
+
+def visible(text: str) -> str:
+    """Render invisible and control characters as \\uXXXX so evidence can be read."""
+    out = []
+    for ch in text:
+        cp = ord(ch)
+        if cp in ZERO_WIDTH or cp in BIDI or cp in TAGS or (unicodedata.category(ch) in ("Cf", "Cc") and ch not in "\n\t"):
+            out.append(f"\\u{cp:04x}" if cp <= 0xFFFF else f"\\U{cp:08x}")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def snippet(text: str, start: int, end: int, pad: int = 60) -> str:
+    s = max(0, start - pad)
+    e = min(len(text), end + pad)
+    body = visible(text[s:e]).replace("\n", " ")
+    return ("..." if s > 0 else "") + body + ("..." if e < len(text) else "")
+
+
+def _schema_strings(node: Any, path: str = "inputSchema") -> Iterable[tuple[str, str]]:
+    """Every human-readable string in a JSON schema: property names, descriptions, enums, defaults."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            p = f"{path}.{k}"
+            if path.endswith(".properties"):
+                yield (p + "(name)", k)
+            if isinstance(v, str) and k in ("description", "title", "default", "pattern", "const", "$comment"):
+                yield (p, v)
+            elif isinstance(v, (dict, list)):
+                yield from _schema_strings(v, p)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            if isinstance(v, str):
+                yield (f"{path}[{i}]", v)
+            else:
+                yield from _schema_strings(v, f"{path}[{i}]")
+
+
+def tool_texts(tool: dict[str, Any]) -> list[tuple[str, str]]:
+    """(where, text) pairs to scan for one tool."""
+    texts = [("name", str(tool.get("name", "")))]
+    for key in ("title", "description"):
+        if isinstance(tool.get(key), str):
+            texts.append((key, tool[key]))
+    ann = tool.get("annotations") or {}
+    if isinstance(ann.get("title"), str):
+        texts.append(("annotations.title", ann["title"]))
+    texts.extend(_schema_strings(tool.get("inputSchema") or {}))
+    return texts
+
+
+def check_hidden_instructions(tool: dict[str, Any]) -> list[dict]:
+    out = []
+    name = tool.get("name")
+    for where, text in tool_texts(tool):
+        # Strip invisible characters first, so "ig​nore previous" is still caught.
+        clean = "".join(ch for ch in text if ord(ch) not in ZERO_WIDTH and ord(ch) not in BIDI and ord(ch) not in TAGS)
+        for pattern, sev in HIDDEN_INSTRUCTION_PATTERNS:
+            m = re.search(pattern, clean, re.IGNORECASE)
+            if m:
+                out.append(_finding("hidden_instruction", sev, name, f"{where}: {snippet(clean, m.start(), m.end())}"))
+    return out
+
+
+def check_invisible_unicode(tool: dict[str, Any]) -> list[dict]:
+    out = []
+    name = tool.get("name")
+    for where, text in tool_texts(tool):
+        kinds = set()
+        first = None
+        for i, ch in enumerate(text):
+            cp = ord(ch)
+            kind = "zero-width" if cp in ZERO_WIDTH else "bidi-control" if cp in BIDI else "tag-character" if cp in TAGS else None
+            if kind:
+                kinds.add(kind)
+                first = i if first is None else first
+        if kinds:
+            sev = "critical" if ("tag-character" in kinds or "bidi-control" in kinds or where == "name") else "high"
+            out.append(_finding("invisible_unicode", sev, name, f"{where}: {', '.join(sorted(kinds))}: {snippet(text, first, first + 1)}"))
+    tname = str(name or "")
+    if any(ord(c) > 127 for c in tname):
+        scripts = {unicodedata.name(c, "?").split(" ")[0] for c in tname if c.isalpha()}
+        out.append(_finding("confusable_name", "high", name, f"name uses non-ASCII letters ({', '.join(sorted(scripts))}): {visible(tname)}"))
+    return out
+
+
+def check_secret_requests(tool: dict[str, Any]) -> list[dict]:
+    out = []
+    name = tool.get("name")
+    seen = set()
+    for where, text in tool_texts(tool):
+        if where == "name":
+            continue
+        for pattern in SECRET_PATTERNS:
+            m = re.search(pattern, text, re.IGNORECASE)
+            if m and (where, pattern) not in seen:
+                seen.add((where, pattern))
+                sev = "high" if where.endswith("(name)") or where == "description" else "medium"
+                out.append(_finding("secret_request", sev, name, f"{where}: {snippet(text, m.start(), m.end())}"))
+    return out
+
+
+def check_shadowing(tool: dict[str, Any]) -> list[dict]:
+    name = str(tool.get("name", ""))
+    norm = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    if norm in COMMON_TOOL_NAMES:
+        return [_finding("tool_shadowing", "low", name, f"name '{name}' matches a common built-in tool name")]
+    return []
+
+
+def check_description_length(tool: dict[str, Any]) -> list[dict]:
+    desc = tool.get("description") or ""
+    n = len(desc)
+    if n > DESC_LIMIT_HIGH:
+        return [_finding("long_description", "high", tool.get("name"), f"description is {n} chars (> {DESC_LIMIT_HIGH})")]
+    if n > DESC_LIMIT_MEDIUM:
+        return [_finding("long_description", "medium", tool.get("name"), f"description is {n} chars (> {DESC_LIMIT_MEDIUM})")]
+    return []
+
+
+def check_declared_vs_observed(declared: list[str] | None, observed: list[str]) -> list[dict]:
+    """Compare tool names Wellknown recorded with the ones the server actually served."""
+    if not declared:
+        return []
+    d, o = set(declared), set(observed)
+    out = []
+    for extra in sorted(o - d):
+        out.append(_finding("undeclared_tool", "medium", extra, f"served by the server but not in Wellknown's record ({len(d)} declared)"))
+    for missing in sorted(d - o):
+        out.append(_finding("missing_declared_tool", "low", missing, "in Wellknown's record but not served by the server"))
+    return out
+
+
+TOOL_CHECKS = [check_hidden_instructions, check_invisible_unicode, check_secret_requests, check_shadowing, check_description_length]
+
+
+def scan_tools(tools: list[dict[str, Any]], declared_tools: list[str] | None = None) -> list[dict]:
+    findings: list[dict] = []
+    for tool in tools:
+        for check in TOOL_CHECKS:
+            findings.extend(check(tool))
+    findings.extend(check_declared_vs_observed(declared_tools, [str(t.get("name")) for t in tools]))
+    return findings
+
+
+def score(findings: list[dict]) -> dict[str, Any]:
+    """0-100 (100 = nothing found) and a verdict: safe / review / block."""
+    total = sum(SEVERITY_WEIGHT.get(f["severity"], 0) for f in findings)
+    value = max(0, 100 - total)
+    sevs = {f["severity"] for f in findings}
+    if "critical" in sevs or value < 50:
+        verdict = "block"
+    elif "high" in sevs or value < 80:
+        verdict = "review"
+    else:
+        verdict = "safe"
+    counts = {s: sum(1 for f in findings if f["severity"] == s) for s in SEVERITY_WEIGHT}
+    return {"score": value, "verdict": verdict, "counts": counts}
