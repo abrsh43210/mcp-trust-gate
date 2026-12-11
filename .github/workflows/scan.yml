@@ -6,7 +6,7 @@ on:
       packages:
         description: "Space-separated specs: npm:<pkg>[#args], pypi:<pkg>, dir:<path>"
         required: false
-        default: "npm:@modelcontextprotocol/server-everything#stdio npm:@modelcontextprotocol/server-memory dir:fixtures/poisoned-server"
+        default: "npm:@modelcontextprotocol/server-everything#stdio npm:@modelcontextprotocol/server-memory dir:fixtures/poisoned-server https://mcp-docs.mapbox.com/mcp"
   push:
     paths: ["trust_gate/**", "tests/**", ".github/workflows/scan.yml", "pyproject.toml"]
 
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      PACKAGES: ${{ github.event.inputs.packages || 'npm:@modelcontextprotocol/server-everything#stdio npm:@modelcontextprotocol/server-memory dir:fixtures/poisoned-server' }}
+      PACKAGES: ${{ github.event.inputs.packages || 'npm:@modelcontextprotocol/server-everything#stdio npm:@modelcontextprotocol/server-memory dir:fixtures/poisoned-server https://mcp-docs.mapbox.com/mcp' }}
     steps:
       - uses: actions/checkout@v4
 
