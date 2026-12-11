@@ -111,6 +111,45 @@ def plan_for(spec: PackageSpec) -> Plan:
     raise ValueError(spec.kind)
 
 
+def bare_name(spec: PackageSpec) -> str:
+    """Package name without a version: '@scope/name@1.2' -> '@scope/name', 'x==1.0' -> 'x'."""
+    if spec.kind == "npm":
+        at = spec.name.rfind("@")
+        return spec.name[:at] if at > 0 else spec.name
+    if spec.kind == "pypi":
+        return spec.name.split("==")[0].split(">=")[0].split("[")[0]
+    return spec.name
+
+
+def version_query(spec: PackageSpec) -> list[str] | None:
+    if spec.kind == "npm":
+        return ["npm", "ls", "-g", bare_name(spec), "--json", "--depth=0"]
+    if spec.kind == "pypi":
+        return ["pip", "show", bare_name(spec)]
+    return None
+
+
+def parse_version(spec: PackageSpec, out: str) -> str | None:
+    try:
+        if spec.kind == "npm":
+            return json.loads(out)["dependencies"][bare_name(spec)]["version"]
+        if spec.kind == "pypi":
+            for line in out.splitlines():
+                if line.startswith("Version:"):
+                    return line.split(":", 1)[1].strip()
+    except (ValueError, KeyError, TypeError):
+        return None
+    return None
+
+
+def local_dir_version(spec: PackageSpec) -> str:
+    pkg = Path(spec.name) / "package.json"
+    try:
+        return json.loads(pkg.read_text(encoding="utf-8")).get("version") or "local"
+    except (OSError, ValueError):
+        return "local"
+
+
 def driver_source(kind: str) -> str:
     name = "mcp_probe.js" if kind == "js" else "mcp_probe.py"
     return resources.files("trust_gate.drivers").joinpath(name).read_text(encoding="utf-8")
@@ -168,6 +207,12 @@ async def run_in_box(spec: PackageSpec | str, probe_timeout_s: int = PROBE_TIMEO
             if r.exit_code != 0:
                 report["probe"] = {"ok": False, "tools": [], "error": f"install failed with exit code {r.exit_code}"}
                 return report
+            vq = version_query(spec)
+            if vq:
+                v = await box.exec(*vq, timeout=60)
+                report["resolved_version"] = parse_version(spec, v.stdout or "")
+        else:
+            report["resolved_version"] = local_dir_version(spec)
         runner = ["node", "-e"] if plan.driver == "js" else ["python", "-c"]
         r = await box.exec(
             *runner, driver_source(plan.driver), json.dumps(plan.server),
@@ -193,6 +238,7 @@ def run_local(spec: PackageSpec | str, probe_timeout_s: int = PROBE_TIMEOUT_S) -
     p = subprocess.run([*runner, driver_source(plan.driver), json.dumps(server)], capture_output=True, text=True,
                        env=env, timeout=probe_timeout_s + 60, encoding="utf-8")
     return {"spec": str(spec), "sandbox": "none (local, unsafe)", "network": "host network", "server_command": server,
+            "resolved_version": local_dir_version(spec) if spec.kind == "dir" else None,
             "probe": parse_probe_output(p.stdout)}
 
 

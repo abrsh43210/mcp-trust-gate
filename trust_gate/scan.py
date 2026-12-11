@@ -16,7 +16,7 @@ from typing import Any
 
 from . import checks
 from .audit import AuditLog
-from .sandbox import PackageSpec, run
+from .sandbox import PackageSpec, bare_name, run
 from .wellknown import WellknownClient
 
 
@@ -35,7 +35,7 @@ def wellknown_lookup(client: WellknownClient, spec: PackageSpec) -> dict[str, An
     return {"found": True, **c.to_dict()}
 
 
-def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False) -> dict[str, Any]:
+def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False, runner: Any = None) -> dict[str, Any]:
     spec = PackageSpec.parse(spec_text)
     report: dict[str, Any] = {"spec": str(spec), "scanned_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if client:
@@ -44,7 +44,7 @@ def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False
         except Exception as e:
             report["wellknown"] = {"found": False, "error": f"{type(e).__name__}: {e}"}
     try:
-        report["run"] = run(spec, local=local)
+        report["run"] = runner(spec) if runner else run(spec, local=local)
     except Exception as e:
         report["run"] = {"probe": {"ok": False, "tools": [], "error": f"{type(e).__name__}: {e}"}}
     probe = report["run"]["probe"]
@@ -54,6 +54,8 @@ def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False
     findings = checks.scan_tools(tools, declared)
     if not probe.get("ok"):
         findings.append({"rule": "probe_failed", "severity": "high", "tool": None, "evidence": str(probe.get("error"))[:300]})
+    report["package"] = bare_name(spec) if spec.kind != "dir" else str(spec)
+    report["resolved_version"] = report["run"].get("resolved_version")
     report["tool_count"] = len(tools)
     report["tools"] = [t.get("name") for t in tools]
     report["tool_surface_sha256"] = hashlib.sha256(json.dumps(tools, sort_keys=True).encode()).hexdigest()
