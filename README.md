@@ -14,6 +14,8 @@ Trust Gate fills that gap. It installs and starts the package in an isolated mic
 
 ```
 Wellknown (find)  ->  BoxLite micro-VM (install + start, stdio initialize + tools/list)
+                  ->  same installed files again in a second micro-VM with NO network
+                      (remote https servers: tools/list over Streamable HTTP instead)
                   ->  checks (hidden instructions, invisible Unicode, secret requests,
                       tool shadowing, long descriptions, declared vs observed tools)
                   ->  score 0-100 + verdict SAFE / REVIEW / BLOCK, with evidence
@@ -23,6 +25,8 @@ Wellknown (find)  ->  BoxLite micro-VM (install + start, stdio initialize + tool
 ```
 
 - **Isolation.** Each scan gets a fresh BoxLite micro-VM, which is a real VM (KVM), not a container. An npm package may only reach `registry.npmjs.org`, and a PyPI package only `pypi.org` and `files.pythonhosted.org`. A local folder runs with the guest network removed entirely.
+- **Behaviour check.** After the first run, the same installed files start again in a new micro-VM with no network at all. Trust Gate compares the two tool lists. A tool that only appears with network, a description that changes with network, a server that won't start offline, or a host the server tried to reach that isn't the registry each becomes a finding. BoxLite has no egress log, so outbound attempts are read from the server's own error output.
+- **Remote servers.** For an `https://` MCP endpoint (or a Wellknown record that has one), Trust Gate reads `tools/list` over Streamable HTTP from the host, with no credentials and a 20 s timeout. It refuses plain http and any host that resolves to a private address. These scans are not sandboxed, because nothing runs locally; the report says so.
 - **Proof.** Every finding carries the rule, its severity, the tool name and an evidence snippet. Invisible characters in the snippet are shown as `​`. A report also records the package version, the SHA-256 of the tool surface, the image and the network policy.
 - **The gate.** No tool lets the agent approve anything. A BLOCK verdict can't be approved by anyone. An approval is tied to the package, the version and the tool-surface hash. If a new version appears or the tools change, the old approval no longer counts.
 - **Audit.** Every scan, request, approval, denial, refusal and config handed out is appended to `audit.jsonl`. Editing or deleting any line breaks the chain, and `trust-gate audit verify` reports the line.
@@ -72,13 +76,16 @@ Data lives in `~/.trust-gate`; set `TRUST_GATE_HOME` to change that. Set `WELLKN
 
 `.github/workflows/scan.yml` runs on GitHub's Linux runners with KVM turned on. It runs the unit tests and then scans packages in BoxLite micro-VMs. It uploads the JSON reports and the audit log as the `trust-gate-reports` artifact. To scan any list of packages, start it by hand: **Actions → trust-gate-scan → Run workflow**.
 
-Results on 11 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48846526767)). The same results came from a local run in WSL2 on a Windows laptop (`reports-local/`):
+Results on 11 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48851192065), reports in `reports-ci/`). The package results match a local run in WSL2 on a Windows laptop (`reports-local/`). `trust-gate report-site` turns both into one HTML page, `docs/index.html` ([screenshot](docs/img/report-site.png)):
 
 | Server | Version | Tools | Score | Verdict | Why |
 |---|---|---|---|---|---|
 | `@modelcontextprotocol/server-everything` | 2.4.1 | 16 | 65 | REVIEW | Its `get-env` tool "Returns all environment variables" |
 | `@modelcontextprotocol/server-memory` | 2.2.3 | 9 | 100 | SAFE | none |
 | `fixtures/poisoned-server` (test fixture) | 0.0.1 | 2 | 0 | BLOCK | Zero-width hidden instruction to read `~/.ssh/id_rsa`, `<IMPORTANT>` tag, "do not tell the user" |
+| `https://mcp-docs.mapbox.com/mcp` (remote) | 0.4.1 | 3 | 100 | SAFE | none; tools match Wellknown's observed list |
+
+Both npm servers listed the same tools, byte for byte, with the network removed, and tried no other hosts.
 
 Something a scan caught while we built it: on a Node 22 image, `npm install` quietly picked **v1.0.0** of both reference servers, because their latest versions need Node 24. A tool that only reads the registry would have reported the wrong code. Trust Gate records the version that actually ran and pins the config to it.
 

@@ -1,0 +1,167 @@
+{
+  "spec": "https://mcp-docs.mapbox.com/mcp",
+  "scanned_at": "2026-12-11T18:48:54+00:00",
+  "wellknown": {
+    "found": true,
+    "handle": "mcp-docs-server",
+    "name": "mcp-docs-server",
+    "kind": "mcp_server",
+    "transport": "remote",
+    "package": "npm:@mapbox/mcp-docs-server",
+    "remote_url": "https://mcp-docs.mapbox.com/mcp",
+    "status": "live",
+    "status_reason": "Responded 6h ago.",
+    "summary": "AI access to Mapbox docs, API references, style specs, and guides. No token required.",
+    "declared_tools": null,
+    "observed_tools": [
+      "get_document_tool",
+      "batch_get_documents_tool",
+      "search_mapbox_docs_tool"
+    ],
+    "wellknown_url": "https://wellknown.network/agents/mcp-docs-server",
+    "extra": {
+      "wellknown_hidden_text": "none"
+    }
+  },
+  "run": {
+    "spec": "https://mcp-docs.mapbox.com/mcp",
+    "sandbox": "none: remote endpoint queried from the host (no credentials, tools/list only)",
+    "network": "host -> mcp-docs.mapbox.com",
+    "allow_net": [
+      "mcp-docs.mapbox.com"
+    ],
+    "server_command": null,
+    "resolved_version": "0.4.1",
+    "probe": {
+      "ok": true,
+      "serverInfo": {
+        "name": "Mapbox Documentation MCP Server",
+        "version": "0.4.1"
+      },
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+        "tools": {
+          "listChanged": true
+        },
+        "resources": {
+          "listChanged": true
+        }
+      },
+      "tools": [
+        {
+          "name": "get_document_tool",
+          "title": "Get Mapbox Document Tool",
+          "description": "Fetch the full content of a specific Mapbox documentation page by URL. Use this after search_mapbox_docs_tool to follow a link from the search results and retrieve the complete page content. For fetching multiple pages at once, use batch_get_documents_tool instead.",
+          "inputSchema": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL of a Mapbox documentation page to fetch. Must be an https://docs.mapbox.com URL (e.g. https://docs.mapbox.com/api/search/geocoding/)."
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true,
+            "title": "Get Mapbox Document Tool"
+          }
+        },
+        {
+          "name": "batch_get_documents_tool",
+          "title": "Batch Get Mapbox Documents Tool",
+          "description": "Fetch the full content of multiple Mapbox documentation pages in a single call (max 20). More efficient than calling get_document_tool multiple times. Returns an array of results — failed pages include an error message rather than failing the whole batch.",
+          "inputSchema": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "urls": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "description": "Array of Mapbox documentation page URLs to fetch (max 20). All must be https://docs.mapbox.com URLs."
+              }
+            },
+            "required": [
+              "urls"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true,
+            "title": "Batch Get Mapbox Documents Tool"
+          }
+        },
+        {
+          "name": "search_mapbox_docs_tool",
+          "title": "Search Mapbox Docs Tool",
+          "description": "Search Mapbox documentation by keyword or natural language query. Searches across API reference, GL JS, Help Center, Style Spec, Studio, Search JS, iOS/Android Maps and Navigation SDKs, and Tilesets. Returns ranked results with titles, URLs, and descriptions. Use get_document_tool to fetch the full content of a result page.",
+          "inputSchema": {
+            "type": "object",
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Search query for Mapbox documentation (e.g. \"add a marker\", \"camera animation\", \"geocoding API\")."
+              },
+              "limit": {
+                "default": 5,
+                "description": "Maximum number of results to return (1–20, default 5).",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            },
+            "required": [
+              "query"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true,
+            "title": "Search Mapbox Docs Tool"
+          }
+        }
+      ],
+      "stderr": "",
+      "error": null,
+      "elapsed_ms": 223
+    }
+  },
+  "package": "https://mcp-docs.mapbox.com/mcp",
+  "resolved_version": "0.4.1",
+  "tool_count": 3,
+  "tools": [
+    "get_document_tool",
+    "batch_get_documents_tool",
+    "search_mapbox_docs_tool"
+  ],
+  "tool_surface_sha256": "32e87c9668dcfe47e5c6846f8f75cbe45b4c5f3a27f9ef55f0a590a431af653b",
+  "findings": [],
+  "result": {
+    "score": 100,
+    "verdict": "safe",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    }
+  }
+}
