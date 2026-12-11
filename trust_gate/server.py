@@ -135,8 +135,9 @@ def create_server(store: Store | None = None, wellknown: WellknownClient | None 
             return {"status": "cancelled", "reason": "the human closed the question without deciding"}
         pend = store.add_pending(scan_id, requested_by=client_name)
         return {"status": "pending", "request_id": pend["id"],
-                "tell_the_user": f"Please review and run `trust-gate approve {pend['id']}` or `trust-gate deny {pend['id']}` "
-                                 f"in your own terminal. Score {res.get('score')}, verdict {res.get('verdict')}."}
+                "tell_the_user": f"Score {res.get('score')}, verdict {res.get('verdict')}. To decide, either run "
+                                 f"`trust-gate approve {pend['id']}` or `trust-gate deny {pend['id']}` in your own terminal, "
+                                 f"or run `trust-gate approvals-ui` and open the link it prints to approve or deny in your browser."}
 
     @mcp.tool()
     def get_connection_config(scan_id: str) -> dict[str, Any]:
