@@ -1,0 +1,86 @@
+"""trust-gate command line: the human's side of the gate.
+
+  trust-gate serve                      run the MCP server (stdio)
+  trust-gate scan <spec>...             scan packages and store the reports
+  trust-gate pending                    list approval requests waiting for you
+  trust-gate approve <req_id|scan_id>   approve (refused for BLOCK verdicts)
+  trust-gate deny <req_id|scan_id>
+  trust-gate audit verify               check the audit hash chain
+  trust-gate audit show [-n 20]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from .store import GateError, Store, who
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="trust-gate", description="MCP Trust Gate")
+    ap.add_argument("--home", help="data folder (default ~/.trust-gate or TRUST_GATE_HOME)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("serve")
+    sc = sub.add_parser("scan")
+    sc.add_argument("specs", nargs="+")
+    sc.add_argument("--local", action="store_true", help="developer only: no sandbox")
+    sub.add_parser("pending")
+    for name in ("approve", "deny"):
+        p = sub.add_parser(name)
+        p.add_argument("id")
+        p.add_argument("--note")
+    au = sub.add_parser("audit")
+    au.add_argument("action", choices=["verify", "show"])
+    au.add_argument("-n", type=int, default=20)
+    a = ap.parse_args(argv)
+
+    if a.cmd == "serve":
+        from .server import create_server
+
+        create_server(Store(a.home)).run()
+        return 0
+    store = Store(a.home)
+    try:
+        if a.cmd == "scan":
+            from .scan import scan_one
+            from .wellknown import WellknownClient
+
+            wk = WellknownClient()
+            for s in a.specs:
+                rep = scan_one(s, wk, local=a.local)
+                sid = store.save_report(rep)
+                r = rep["result"]
+                print(f"{sid}  {rep['spec']}  v{rep.get('resolved_version')}  tools={rep['tool_count']}  score={r['score']}  {r['verdict'].upper()}")
+                for f in rep["findings"]:
+                    print(f"    [{f['severity']}] {f['rule']} {f['tool'] or ''}: {f['evidence'][:140]}")
+        elif a.cmd == "pending":
+            items = store.list_pending()
+            if not items:
+                print("nothing waiting")
+            for p in items:
+                print(f"{p['id']}  {p['package']} {p['version']}  score={p['score']} {p['verdict']}  asked by {p['requested_by']} at {p['requested_at']}")
+        elif a.cmd in ("approve", "deny"):
+            sid = store.resolve_id(a.id)
+            rep = store.get_report(sid)
+            r = rep.get("result") or {}
+            print(f"{rep.get('package')} {rep.get('resolved_version')}: score {r.get('score')}, {str(r.get('verdict')).upper()}, {rep.get('tool_count')} tools")
+            rec = store.decide(sid, a.cmd, decided_by=who(), via="cli", note=a.note)
+            print(f"{rec['decision']}d by {rec['decided_by']} at {rec['decided_at']}")
+        elif a.cmd == "audit":
+            if a.action == "verify":
+                ok, bad, detail = store.audit.verify()
+                print(("OK: " if ok else f"BROKEN at line {bad}: ") + detail)
+                return 0 if ok else 2
+            lines = store.audit.path.read_text(encoding="utf-8").splitlines()[-a.n:] if store.audit.path.exists() else []
+            for line in lines:
+                r = json.loads(line)
+                print(f"#{r['seq']} {r['ts']} {r['event']} {json.dumps(r['data'])[:160]}")
+    except GateError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
