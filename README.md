@@ -38,6 +38,7 @@ Wellknown (find)  ->  BoxLite micro-VM (install + start, stdio initialize + tool
 | `find_servers(need, limit)` | Looks the need up on Wellknown and returns candidates with Wellknown's status. Package servers are marked "scan before use". |
 | `scan_server(target)` | Takes an npm or PyPI package or a Wellknown handle. Scans it in BoxLite and returns `scan_id`, score, verdict and findings. |
 | `get_report(scan_id)` | Returns the full report. |
+| `get_attestation(scan_id)` | Signed Ed25519 attestation of a scan result (evidence, not approval). |
 | `request_connection(scan_id)` | Refuses BLOCK. Otherwise it asks the human through MCP elicitation (score, top findings, exact config). If the client can't show elicitation (Claude Desktop today), it creates a pending request: the human approves it in the approvals page or with `trust-gate approve`. |
 | `get_connection_config(scan_id)` | Returns the ready-to-paste `mcpServers` entry, pinned to the version. It only does this when a matching human approval exists. |
 | `audit_log(limit)` | Returns recent audit records and the chain check. |
@@ -87,6 +88,24 @@ On Windows, run it inside WSL and open the link in your normal browser (WSL2 for
 ```powershell
 wsl -d Ubuntu-24.04 -u root -- /root/trustgate/bin/trust-gate approvals-ui
 ```
+
+### Signed attestations and badges
+
+`trust-gate attest <scan_id>` writes a signed statement of a scan: the package, version, tool-surface hash, score, verdict, a findings summary, the scanner and BoxLite versions, the time, and the audit-chain head hash. It records what was scanned. It does not approve anything. The MCP tool `get_attestation(scan_id)` returns the same thing.
+
+- **Signing scheme.** It's the one Wellknown uses for signed task receipts: canonical JSON, then a SHA-256 hex digest, then Ed25519 over the hex, encoded as base64url. A key attached to a claimed Wellknown record can therefore verify it.
+- **The private key.** It's created on first use in `~/.trust-gate/keys/` with mode 0600. It is never printed, returned or committed.
+- **Checking one.** `trust-gate verify-attestation <file> --key <public key>` checks the hash, the signature and, with `--key`, who signed it.
+- **Badges.** `trust-gate badge <scan_id>` writes an SVG badge and a markdown snippet.
+
+| Server | Badge | Attestation |
+|---|---|---|
+| `@modelcontextprotocol/server-memory` | ![Trust Gate: 100 SAFE](docs/badges/modelcontextprotocol-server-memory.svg) | [json](docs/attestations/modelcontextprotocol-server-memory.json) |
+| `@modelcontextprotocol/server-everything` | ![Trust Gate: 65 REVIEW](docs/badges/modelcontextprotocol-server-everything.svg) | [json](docs/attestations/modelcontextprotocol-server-everything.json) |
+| `https://mcp-docs.mapbox.com/mcp` | ![Trust Gate: 100 SAFE](docs/badges/https-mcp-docs-mapbox-com-mcp.svg) | [json](docs/attestations/https-mcp-docs-mapbox-com-mcp.json) |
+| `fixtures/poisoned-server` | ![Trust Gate: 0 BLOCK](docs/badges/dir-fixtures-poisoned-server.svg) | [json](docs/attestations/dir-fixtures-poisoned-server.json) |
+
+The public key is in `docs/attestations/public-key.json`. `scripts/attest_all.sh` rescans the servers and re-signs them. How this could connect to Wellknown records is in [docs/wellknown-plan.md](docs/wellknown-plan.md).
 
 Data lives in `~/.trust-gate`; set `TRUST_GATE_HOME` to change that. Set `WELLKNOWN_API_KEY` to raise Wellknown's rate limit.
 

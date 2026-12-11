@@ -1,0 +1,69 @@
+{
+  "body": {
+    "version": "1",
+    "type": "trust-gate.scan-attestation",
+    "statement": "Trust Gate scanned this package version and recorded this result. This is not an approval to connect.",
+    "subject": {
+      "spec": "npm:@modelcontextprotocol/server-everything#stdio",
+      "package": "@modelcontextprotocol/server-everything",
+      "version": "2.4.1",
+      "tool_count": 16,
+      "tool_surface_sha256": "e7cfb2b665e7b27272c9d958963b7555de4a4769a020b6fb64e911347ca2929d",
+      "wellknown": "everything"
+    },
+    "result": {
+      "score": 65,
+      "verdict": "review",
+      "counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    "findings": {
+      "total": 1,
+      "by_rule": {
+        "secret_request": 1
+      },
+      "items": [
+        {
+          "rule": "secret_request",
+          "severity": "high",
+          "tool": "get-env"
+        }
+      ]
+    },
+    "behaviour": {
+      "offline_same_surface": true,
+      "offline_tools": 16,
+      "network_attempts": 0
+    },
+    "scanner": {
+      "name": "mcp-trust-gate",
+      "version": "0.1.0"
+    },
+    "sandbox": {
+      "kind": "boxlite",
+      "boxlite_version": "0.16.2",
+      "image": "node:24-slim",
+      "network": "outbound allow-list: registry.npmjs.org"
+    },
+    "scan": {
+      "scan_id": "scan_2b9a63b83961",
+      "scanned_at": "2026-12-11T22:04:34+00:00"
+    },
+    "audit_head": {
+      "seq": 12,
+      "hash": "4d44fc49fb8993501ccc05060ba097c14e168d744fcb4e543b286a7f4765ccbe"
+    },
+    "issued_at": "2026-12-11T22:08:40+00:00"
+  },
+  "hash": "3962ae40af9501c1f227d282df874bf67fa546ed99ff5b18d25fe3aa17b611be",
+  "signature": "ChUxM11Mwyp56ALKgsUy7hFWJy5Vc-N7aKCtA7HIt187F6lHCrOk8ex6RZkcLcH88R3S3zbrzfPGMDZs39VLBA",
+  "publicKey": {
+    "alg": "Ed25519",
+    "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",
+    "keyId": "tg_521ea82106eb7093"
+  }
+}

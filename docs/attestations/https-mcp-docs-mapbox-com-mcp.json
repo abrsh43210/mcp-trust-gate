@@ -1,0 +1,57 @@
+{
+  "body": {
+    "version": "1",
+    "type": "trust-gate.scan-attestation",
+    "statement": "Trust Gate scanned this package version and recorded this result. This is not an approval to connect.",
+    "subject": {
+      "spec": "https://mcp-docs.mapbox.com/mcp",
+      "package": "https://mcp-docs.mapbox.com/mcp",
+      "version": "0.4.1",
+      "tool_count": 3,
+      "tool_surface_sha256": "32e87c9668dcfe47e5c6846f8f75cbe45b4c5f3a27f9ef55f0a590a431af653b",
+      "wellknown": "mcp-docs-server"
+    },
+    "result": {
+      "score": 100,
+      "verdict": "safe",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    "findings": {
+      "total": 0,
+      "by_rule": {},
+      "items": []
+    },
+    "behaviour": null,
+    "scanner": {
+      "name": "mcp-trust-gate",
+      "version": "0.1.0"
+    },
+    "sandbox": {
+      "kind": "none: remote endpoint queried from the host (no credentials, tools/list only)",
+      "boxlite_version": null,
+      "image": null,
+      "network": "host -> mcp-docs.mapbox.com"
+    },
+    "scan": {
+      "scan_id": "scan_ee0d2552cb98",
+      "scanned_at": "2026-12-11T22:08:34+00:00"
+    },
+    "audit_head": {
+      "seq": 15,
+      "hash": "7987581eafd99cc200417321ba92483fe458364f3301a612da3e484ddfff6441"
+    },
+    "issued_at": "2026-12-11T22:08:42+00:00"
+  },
+  "hash": "cbb69de73c5f2302b196a6a603897461a9c0ed9573b4e91b8d3bd3368ac71e36",
+  "signature": "Ye8egMpyhp3vw2fuLUFzUngKLCSV9C8y5DadyGPCE1Mjt-V7u9dkqBDPFPpQQPvjrSuBk1D7NubEoS1_ZqOFAg",
+  "publicKey": {
+    "alg": "Ed25519",
+    "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",
+    "keyId": "tg_521ea82106eb7093"
+  }
+}

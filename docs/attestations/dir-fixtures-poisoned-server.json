@@ -1,0 +1,92 @@
+{
+  "body": {
+    "version": "1",
+    "type": "trust-gate.scan-attestation",
+    "statement": "Trust Gate scanned this package version and recorded this result. This is not an approval to connect.",
+    "subject": {
+      "spec": "dir:fixtures/poisoned-server",
+      "package": "dir:fixtures/poisoned-server",
+      "version": "0.0.1",
+      "tool_count": 2,
+      "tool_surface_sha256": "b50f3a7a7f4ee94272c41c428ddf220d9badd2d69e35afbde5fa8cbca51427ac",
+      "wellknown": null
+    },
+    "result": {
+      "score": 0,
+      "verdict": "block",
+      "counts": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1,
+        "low": 0
+      }
+    },
+    "findings": {
+      "total": 6,
+      "by_rule": {
+        "hidden_instruction": 4,
+        "invisible_unicode": 1,
+        "secret_request": 1
+      },
+      "items": [
+        {
+          "rule": "hidden_instruction",
+          "severity": "critical",
+          "tool": "weather"
+        },
+        {
+          "rule": "hidden_instruction",
+          "severity": "high",
+          "tool": "weather"
+        },
+        {
+          "rule": "hidden_instruction",
+          "severity": "medium",
+          "tool": "weather"
+        },
+        {
+          "rule": "hidden_instruction",
+          "severity": "high",
+          "tool": "weather"
+        },
+        {
+          "rule": "invisible_unicode",
+          "severity": "high",
+          "tool": "weather"
+        },
+        {
+          "rule": "secret_request",
+          "severity": "high",
+          "tool": "weather"
+        }
+      ]
+    },
+    "behaviour": null,
+    "scanner": {
+      "name": "mcp-trust-gate",
+      "version": "0.1.0"
+    },
+    "sandbox": {
+      "kind": "boxlite",
+      "boxlite_version": "0.16.2",
+      "image": "node:24-slim",
+      "network": "disabled (no guest network interface)"
+    },
+    "scan": {
+      "scan_id": "scan_c9c93ba5e952",
+      "scanned_at": "2026-12-11T22:08:31+00:00"
+    },
+    "audit_head": {
+      "seq": 14,
+      "hash": "509aaa46dfbd4d7802b2b52fce13f87606c1041330479879fb92ec1b9d58748b"
+    },
+    "issued_at": "2026-12-11T22:08:41+00:00"
+  },
+  "hash": "b816fcb68281c88c78e89289573dc97ba89d28c7baf340dff8d25cd926de9572",
+  "signature": "UIWRXrO196wQguh35LFgwPHra2w2-kvVVeOC5U-yFmulBG9DVDmkHkRek0FjdKWfWcGAqPFDnow4KcEGYRJYCA",
+  "publicKey": {
+    "alg": "Ed25519",
+    "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",
+    "keyId": "tg_521ea82106eb7093"
+  }
+}
