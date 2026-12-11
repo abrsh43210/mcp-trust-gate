@@ -23,9 +23,9 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def do_POST(self):
+        msg = json.loads(self.rfile.read(int(self.headers["Content-Length"])))  # read first, or Windows may reset the socket
         if self.auth:
-            self.send_response(401); self.end_headers(); return
-        msg = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            self.send_response(401); self.send_header("Content-Length", "0"); self.end_headers(); return
         Handler.seen_sessions.append(self.headers.get("Mcp-Session-Id"))
         if "id" not in msg:
             self.send_response(202); self.end_headers(); return
