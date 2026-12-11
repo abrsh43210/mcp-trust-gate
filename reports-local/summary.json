@@ -7,6 +7,7 @@
       "verdict": "review",
       "findings": 1,
       "network": "outbound allow-list: registry.npmjs.org",
+      "offline_same_surface": true,
       "wellknown": "everything"
     },
     {
@@ -16,7 +17,8 @@
       "verdict": "safe",
       "findings": 0,
       "network": "outbound allow-list: registry.npmjs.org",
-      "wellknown": null
+      "offline_same_surface": true,
+      "wellknown": "modelcontextprotocol-memory"
     },
     {
       "spec": "dir:fixtures/poisoned-server",
@@ -25,11 +27,22 @@
       "verdict": "block",
       "findings": 6,
       "network": "disabled (no guest network interface)",
+      "offline_same_surface": null,
       "wellknown": null
+    },
+    {
+      "spec": "https://mcp-docs.mapbox.com/mcp",
+      "tools": 3,
+      "score": 100,
+      "verdict": "safe",
+      "findings": 0,
+      "network": "host -> mcp-docs.mapbox.com",
+      "offline_same_surface": null,
+      "wellknown": "mcp-docs-server"
     }
   ],
   "audit": {
     "ok": true,
-    "detail": "3 record(s) verified"
+    "detail": "4 record(s) verified"
   }
 }

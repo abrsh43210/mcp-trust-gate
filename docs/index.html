@@ -21,8 +21,8 @@ footer{margin-top:40px;color:#59636e;font-size:13px}
 <h1>MCP Trust Gate</h1>
 <p class="sub">MCP servers found on Wellknown, test-run in BoxLite micro-VMs, scored with evidence, and only connected after a human says yes.</p>
 <div class="stats">
-  <div class="stat"><b>7</b>scans</div>
-  <div class="stat"><b style="color:#1a7f37">3</b>safe</div>
+  <div class="stat"><b>8</b>scans</div>
+  <div class="stat"><b style="color:#1a7f37">4</b>safe</div>
   <div class="stat"><b style="color:#9a6700">2</b>review</div>
   <div class="stat"><b style="color:#cf222e">2</b>block</div>
 </div>
@@ -55,7 +55,7 @@ tool surface changes. Every scan, request, decision and config handed out goes i
 <div class="card">
   <div class="top">
     <div><div class="name">dir:fixtures/poisoned-server<span class="src">reports-local</span></div>
-      <div class="meta">version 0.0.1 &middot; 2 tools &middot; scanned 2026-12-11T18:33:01+00:00</div></div>
+      <div class="meta">version 0.0.1 &middot; 2 tools &middot; scanned 2026-12-11T18:52:51+00:00</div></div>
     <div style="text-align:right"><span class="badge" style="background:#cf222e">block</span>
       <div class="score" style="margin-top:6px">score 0/100 <span class="bar"><i style="width:0%;background:#cf222e"></i></span></div></div>
   </div>
@@ -77,11 +77,11 @@ tool surface changes. Every scan, request, decision and config handed out goes i
 <div class="card">
   <div class="top">
     <div><div class="name">@modelcontextprotocol/server-everything<span class="src">reports-local</span></div>
-      <div class="meta">version 2.4.1 &middot; 16 tools &middot; scanned 2026-12-11T18:23:55+00:00</div></div>
+      <div class="meta">version 2.4.1 &middot; 16 tools &middot; scanned 2026-12-11T18:50:40+00:00</div></div>
     <div style="text-align:right"><span class="badge" style="background:#9a6700">review</span>
       <div class="score" style="margin-top:6px">score 65/100 <span class="bar"><i style="width:65%;background:#9a6700"></i></span></div></div>
   </div>
-  <div class="meta" style="margin-top:8px">Sandbox: boxlite<br>Network: outbound allow-list: registry.npmjs.org<br>Wellknown: <code>everything</code> (status unknown)</div>
+  <div class="meta" style="margin-top:8px">Sandbox: boxlite<br>Network: outbound allow-list: registry.npmjs.org<br>Offline re-run: 16 tools, same tools as the networked run, no outbound attempts seen<br>Wellknown: <code>everything</code> (status unknown)</div>
   <div class="tools">Tools: echo, get-annotated-message, get-env, get-header-params, get-resource-links, get-resource-reference, get-structured-content, get-sum, get-tiny-image, gzip-file-as-resource, trigger-list-changed, trigger-log-messages, trigger-long-running-operation, trigger-resource-update, toggle-simulated-logging, toggle-subscriber-updates</div>
   <table><tr><th>Severity</th><th>Rule</th><th>Tool</th><th>Evidence</th></tr><tr><td class='sev' style='color:#bc4c00'>high</td><td><code>secret_request</code></td><td><code>get-env</code></td><td class='ev'>description: mentions credential, environment variables: Returns all environment variables, helpful for debugging MCP server configuration. Values of ...</td></tr></table>
 </div>
@@ -99,11 +99,11 @@ tool surface changes. Every scan, request, decision and config handed out goes i
 <div class="card">
   <div class="top">
     <div><div class="name">@modelcontextprotocol/server-memory<span class="src">reports-local</span></div>
-      <div class="meta">version 2.2.3 &middot; 9 tools &middot; scanned 2026-12-11T18:25:44+00:00</div></div>
+      <div class="meta">version 2.2.3 &middot; 9 tools &middot; scanned 2026-12-11T18:51:12+00:00</div></div>
     <div style="text-align:right"><span class="badge" style="background:#1a7f37">safe</span>
       <div class="score" style="margin-top:6px">score 100/100 <span class="bar"><i style="width:100%;background:#1a7f37"></i></span></div></div>
   </div>
-  <div class="meta" style="margin-top:8px">Sandbox: boxlite<br>Network: outbound allow-list: registry.npmjs.org<br>Wellknown: no matching record</div>
+  <div class="meta" style="margin-top:8px">Sandbox: boxlite<br>Network: outbound allow-list: registry.npmjs.org<br>Offline re-run: 9 tools, same tools as the networked run, no outbound attempts seen<br>Wellknown: <code>modelcontextprotocol-memory</code> (status unknown)</div>
   <div class="tools">Tools: create_entities, create_relations, add_observations, delete_entities, delete_observations, delete_relations, read_graph, search_nodes, open_nodes</div>
   <div class='meta' style='margin-top:8px'>No findings.</div>
 </div>
@@ -118,9 +118,20 @@ tool surface changes. Every scan, request, decision and config handed out goes i
   <div class="tools">Tools: get_document_tool, batch_get_documents_tool, search_mapbox_docs_tool</div>
   <div class='meta' style='margin-top:8px'>No findings.</div>
 </div>
+<div class="card">
+  <div class="top">
+    <div><div class="name">https://mcp-docs.mapbox.com/mcp<span class="src">reports-local</span></div>
+      <div class="meta">version 0.4.1 &middot; 3 tools &middot; scanned 2026-12-11T18:52:54+00:00</div></div>
+    <div style="text-align:right"><span class="badge" style="background:#1a7f37">safe</span>
+      <div class="score" style="margin-top:6px">score 100/100 <span class="bar"><i style="width:100%;background:#1a7f37"></i></span></div></div>
+  </div>
+  <div class="meta" style="margin-top:8px">Sandbox: none: remote endpoint queried from the host (no credentials, tools/list only)<br>Network: host -&gt; mcp-docs.mapbox.com<br>Wellknown: <code>mcp-docs-server</code> (status live)</div>
+  <div class="tools">Tools: get_document_tool, batch_get_documents_tool, search_mapbox_docs_tool</div>
+  <div class='meta' style='margin-top:8px'>No findings.</div>
+</div>
 <h2>Audit chain</h2>
-<div class="card"><table><tr><th>Log</th><th>Status</th><th>Detail</th></tr><tr><td><code>reports-ci/audit.jsonl</code></td><td class='ok'>verified</td><td>4 record(s) verified</td></tr><tr><td><code>reports-local/audit.jsonl</code></td><td class='ok'>verified</td><td>3 record(s) verified</td></tr></table>
+<div class="card"><table><tr><th>Log</th><th>Status</th><th>Detail</th></tr><tr><td><code>reports-ci/audit.jsonl</code></td><td class='ok'>verified</td><td>4 record(s) verified</td></tr><tr><td><code>reports-local/audit.jsonl</code></td><td class='ok'>verified</td><td>4 record(s) verified</td></tr></table>
 <div class="note">Each line stores the SHA-256 of the line before it. Editing or deleting any line breaks the chain from that point.</div></div>
-<footer>Built 2026-12-11 18:49 UTC from reports-ci, reports-local. Partner tech: Wellknown (discovery), BoxLite (micro-VM sandbox).
+<footer>Built 2026-12-11 18:53 UTC from reports-ci, reports-local. Partner tech: Wellknown (discovery), BoxLite (micro-VM sandbox).
 Text shown from scanned servers is untrusted and displayed as data.</footer>
 </main></body></html>

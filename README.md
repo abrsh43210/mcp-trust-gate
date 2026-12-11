@@ -76,7 +76,7 @@ Data lives in `~/.trust-gate`; set `TRUST_GATE_HOME` to change that. Set `WELLKN
 
 `.github/workflows/scan.yml` runs on GitHub's Linux runners with KVM turned on. It runs the unit tests and then scans packages in BoxLite micro-VMs. It uploads the JSON reports and the audit log as the `trust-gate-reports` artifact. To scan any list of packages, start it by hand: **Actions → trust-gate-scan → Run workflow**.
 
-Results on 11 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48851192065), reports in `reports-ci/`). The package results match a local run in WSL2 on a Windows laptop (`reports-local/`). `trust-gate report-site` turns both into one HTML page, `docs/index.html` ([screenshot](docs/img/report-site.png)):
+Results on 11 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48851192065), reports in `reports-ci/`). A local run in WSL2 on a Windows laptop gave the same results, offline re-run included (`reports-local/`). `trust-gate report-site` turns both into one HTML page, `docs/index.html` ([screenshot](docs/img/report-site.png)):
 
 | Server | Version | Tools | Score | Verdict | Why |
 |---|---|---|---|---|---|
