@@ -152,7 +152,7 @@ def verify(doc: dict[str, Any], trusted_key: str | None = None) -> tuple[bool, s
 
 
 # --- badges ---------------------------------------------------------------------------
-BADGE_COLORS = {"safe": "#1a7f37", "review": "#9a6700", "block": "#cf222e"}
+BADGE_COLORS = {"safe": "#1a7f37", "review": "#9a6700", "block": "#cf222e", "error": "#57606a"}
 
 
 def _w(text: str) -> int:
@@ -169,8 +169,9 @@ def badge_svg(score: Any, verdict: str | None) -> str:
     lw, vw = _w(label), _w(value)
     total = lw + vw
     l, val = escape(label), escape(value)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="20" role="img" aria-label="{l}: {val}">'
-            f'<title>{l}: {val}</title><clipPath id="r"><rect width="{total}" height="20" rx="3" fill="#fff"/></clipPath>'
+    note = escape("automated scan result, not an endorsement")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="20" role="img" aria-label="{l}: {val} ({note})">'
+            f'<title>{l}: {val} ({note})</title><clipPath id="r"><rect width="{total}" height="20" rx="3" fill="#fff"/></clipPath>'
             f'<g clip-path="url(#r)"><rect width="{lw}" height="20" fill="#555"/><rect x="{lw}" width="{vw}" height="20" fill="{color}"/></g>'
             f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">'
             f'<text x="{lw / 2}" y="14">{l}</text><text x="{lw + vw / 2}" y="14">{val}</text></g></svg>')
@@ -187,6 +188,6 @@ def write_badge(rep: dict[str, Any], out_dir: str | Path, link: str | None = Non
     out = Path(out_dir) / f"{slug(rep.get('package') or rep.get('spec'))}.svg"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(badge_svg(res.get("score"), res.get("verdict")), encoding="utf-8")
-    alt = f"Trust Gate: {res.get('score')} {str(res.get('verdict')).upper()}"
+    alt = f"Trust Gate automated scan: {res.get('score')} {str(res.get('verdict')).upper()}"
     md = f"[![{alt}]({out.as_posix()})]({link})" if link else f"![{alt}]({out.as_posix()})"
     return out, md

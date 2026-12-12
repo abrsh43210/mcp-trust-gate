@@ -88,10 +88,21 @@ def test_block_cannot_be_approved(ui):
     pend = store.add_pending(store.save_report(report(verdict="block", score=0)), "c")
     cookie, csrf, page = login(port, token)
     assert 'value="approve" disabled' in page
-    status, headers, _ = req(port, "POST", "/decide", {"csrf": csrf, "id": pend["id"], "decision": "approve"}, {"Cookie": cookie})
+    og = {"Cookie": cookie, "Origin": f"http://127.0.0.1:{port}"}
+    status, headers, _ = req(port, "POST", "/decide", {"csrf": csrf, "id": pend["id"], "decision": "approve"}, og)
     assert status == 303 and "ok=0" in headers["Location"]
     assert store.get_approval("@demo/server") is None
     events = [json.loads(l)["event"] for l in store.audit.path.read_text(encoding="utf-8").splitlines()]
     assert events[-1] == "approve_refused"
-    status, headers, _ = req(port, "POST", "/decide", {"csrf": csrf, "id": pend["id"], "decision": "deny"}, {"Cookie": cookie})
+    status, headers, _ = req(port, "POST", "/decide", {"csrf": csrf, "id": pend["id"], "decision": "deny"}, og)
     assert "ok=1" in headers["Location"] and store.get_approval("@demo/server")["via"] == "web-ui"
+
+
+def test_link_is_one_time_and_origin_required(ui):
+    store, port, token = ui
+    pend = store.add_pending(store.save_report(report()), "c")
+    cookie, csrf, _ = login(port, token)
+    assert req(port, "GET", f"/?t={token}")[0] == 403  # second use of the link
+    assert req(port, "GET", "/?t=%C3%A9")[0] == 403  # non-ASCII token: refused, not a crash
+    assert req(port, "POST", "/decide", {"csrf": csrf, "id": pend["id"], "decision": "approve"}, {"Cookie": cookie})[0] == 403
+    assert len(store.list_pending()) == 1

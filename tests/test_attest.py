@@ -75,7 +75,7 @@ def test_badge_colours_and_escaping(tmp_path):
     assert "#9a6700" in A.badge_svg(65, "review") and "#cf222e" in A.badge_svg(0, "block")
     assert "<script" not in A.badge_svg("<script>", "block")
     path, md = A.write_badge(report(verdict="review", score=65), tmp_path / "badges", link="https://example.com/r")
-    assert path.name == "demo-server.svg" and "65 REVIEW" in path.read_text() and md.startswith("[![Trust Gate: 65 REVIEW]")
+    assert path.name == "demo-server.svg" and "65 REVIEW" in path.read_text() and md.startswith("[![Trust Gate automated scan: 65 REVIEW]")
 
 
 def test_mcp_get_attestation_tool(tmp_path):

@@ -89,7 +89,10 @@ def main(argv: list[str] | None = None) -> int:
         doc = json.loads(open(a.file, encoding="utf-8").read())
         ok, detail = verify(doc, a.key)
         b = doc.get("body") or {}
-        print(("VALID: " if ok else "INVALID: ") + detail)
+        if ok and not a.key:
+            print("SELF-CONSISTENT (signer NOT verified): " + detail)
+        else:
+            print(("VALID: " if ok else "INVALID: ") + detail)
         print(f"  {(b.get('subject') or {}).get('package')} {(b.get('subject') or {}).get('version')}: "
               f"{(b.get('result') or {}).get('score')} {str((b.get('result') or {}).get('verdict')).upper()}")
         print(f"  public key {(doc.get('publicKey') or {}).get('keyId')}: {(doc.get('publicKey') or {}).get('key')}")

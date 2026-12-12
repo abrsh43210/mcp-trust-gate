@@ -149,8 +149,11 @@ def make_handler(state: _State):
                 return self._send(404, "not found")
             t = (parse_qs(u.query).get("t") or [""])[0]
             if t:
-                if not hmac.compare_digest(t, state.token):
+                if not state.token:
+                    return self._send(403, "This link was already used. Restart <code>trust-gate approvals-ui</code> for a new one.")
+                if not hmac.compare_digest(t.encode("utf-8"), state.token.encode("utf-8")):
                     return self._send(403, "bad token")
+                state.token = None  # one-time: the link works once, then only the session cookie does
                 sid = secrets.token_urlsafe(24)
                 state.sessions[sid] = secrets.token_urlsafe(24)
                 return self._send(303, "", {"Location": "/",
@@ -166,19 +169,22 @@ def make_handler(state: _State):
             if not self._host_ok():
                 return self._send(421, "wrong host")
             origin = self.headers.get("Origin")
-            if origin and urlparse(origin).netloc not in allowed_hosts:
+            if not origin or urlparse(origin).netloc not in allowed_hosts:  # browsers send Origin on form posts
                 return self._send(403, "cross-origin request refused")
             sid = self._session()
             if not sid:
                 return self._send(403, "no session")
             if urlparse(self.path).path != "/decide":
                 return self._send(404, "not found")
-            n = int(self.headers.get("Content-Length") or 0)
-            if n > MAX_BODY:
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return self._send(400, "bad Content-Length")
+            if n < 0 or n > MAX_BODY:
                 return self._send(413, "too large")
             form = parse_qs(self.rfile.read(n).decode("utf-8", "replace"))
             g = lambda k: (form.get(k) or [""])[0]  # noqa: E731
-            if not hmac.compare_digest(g("csrf"), state.sessions[sid]):
+            if not hmac.compare_digest(g("csrf").encode("utf-8"), state.sessions[sid].encode("utf-8")):
                 return self._send(403, "bad CSRF token")
             decision, rid, note = g("decision"), g("id"), g("note")[:500] or None
             try:
