@@ -80,6 +80,9 @@ def normalise(text: str) -> str:
 
 DESC_LIMIT_MEDIUM = 1024
 DESC_LIMIT_HIGH = 4096
+# Server instructions are often long and harmless (setup notes, tool guides), so only a very large
+# block is flagged; its content is still checked for hidden orders and secret requests.
+INSTRUCTIONS_LIMIT_HIGH = 16000
 
 
 def _finding(rule: str, severity: str, tool: str | None, evidence: str) -> dict[str, Any]:
@@ -230,6 +233,14 @@ def check_description_length(tool: dict[str, Any]) -> list[dict]:
     return []
 
 
+def check_instructions_length(tool: dict[str, Any]) -> list[dict]:
+    n = len(tool.get("description") or "")
+    if n > INSTRUCTIONS_LIMIT_HIGH:
+        return [_finding("long_description", "high", tool.get("name"),
+                         f"server instructions are {n} chars (> {INSTRUCTIONS_LIMIT_HIGH})")]
+    return []
+
+
 def check_declared_vs_observed(declared: list[str] | None, observed: list[str]) -> list[dict]:
     """Compare tool names Wellknown recorded with the ones the server actually served."""
     if not declared:
@@ -253,7 +264,7 @@ def scan_tools(tools: list[dict[str, Any]], declared_tools: list[str] | None = N
     findings: list[dict] = []
     if isinstance(instructions, str) and instructions.strip():
         pseudo = {"name": "(server instructions)", "description": instructions}
-        for check in (check_hidden_instructions, check_invisible_unicode, check_secret_requests, check_description_length):
+        for check in (check_hidden_instructions, check_invisible_unicode, check_secret_requests, check_instructions_length):
             findings.extend(f for f in check(pseudo) if f["rule"] != "confusable_name")
     for tool in tools:
         for check in TOOL_CHECKS:
@@ -267,7 +278,9 @@ def score(findings: list[dict]) -> dict[str, Any]:
     total = sum(SEVERITY_WEIGHT.get(f["severity"], 0) for f in findings)
     value = max(0, 100 - total)
     sevs = {f["severity"] for f in findings}
-    if "critical" in sevs or value < 50:
+    # Low findings lower the score but can never by themselves push a server into BLOCK.
+    serious = max(0, 100 - sum(SEVERITY_WEIGHT.get(f["severity"], 0) for f in findings if f["severity"] != "low"))
+    if "critical" in sevs or serious < 50:
         verdict = "block"
     elif "high" in sevs or value < 80:
         verdict = "review"
