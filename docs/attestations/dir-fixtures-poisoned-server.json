@@ -73,17 +73,17 @@
       "network": "disabled (no guest network interface)"
     },
     "scan": {
-      "scan_id": "scan_c9c93ba5e952",
-      "scanned_at": "2026-12-11T22:08:31+00:00"
+      "scan_id": "scan_45ea94b5594b",
+      "scanned_at": "2026-12-12T16:32:42+00:00"
     },
     "audit_head": {
-      "seq": 14,
-      "hash": "509aaa46dfbd4d7802b2b52fce13f87606c1041330479879fb92ec1b9d58748b"
+      "seq": 30,
+      "hash": "152e758ac3993ebe01ccca3f84e4ebd8bcacb014b96dcb98c44f251caa75d22c"
     },
-    "issued_at": "2026-12-11T22:08:41+00:00"
+    "issued_at": "2026-12-12T16:32:49+00:00"
   },
-  "hash": "b816fcb68281c88c78e89289573dc97ba89d28c7baf340dff8d25cd926de9572",
-  "signature": "UIWRXrO196wQguh35LFgwPHra2w2-kvVVeOC5U-yFmulBG9DVDmkHkRek0FjdKWfWcGAqPFDnow4KcEGYRJYCA",
+  "hash": "7708ac35aa39728d3af2c3fe45d73cebda0a30d76400f1ce1cba8853f5fdec2b",
+  "signature": "3anfpLRHT4aQT2CKZIIt7LA7_SXb7UpqPmYCjKxyXO8YVlqPVe9rIWiJh8ZtdKEs6E3rriyOFAYKohRIvonOAw",
   "publicKey": {
     "alg": "Ed25519",
     "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",

@@ -42,17 +42,17 @@
       "network": "outbound allow-list: registry.npmjs.org"
     },
     "scan": {
-      "scan_id": "scan_f989c9d9cd9b",
-      "scanned_at": "2026-12-11T22:07:55+00:00"
+      "scan_id": "scan_862ef8f4c064",
+      "scanned_at": "2026-12-12T16:32:22+00:00"
     },
     "audit_head": {
-      "seq": 13,
-      "hash": "32f144812eb14084193d40b294ce377c62ca5e619c889a6ad5d753efc7fdf021"
+      "seq": 29,
+      "hash": "0a3362d639001a682bddb7361f2acc4148cd8b37f9ddc21950ab2a7354bf7170"
     },
-    "issued_at": "2026-12-11T22:08:41+00:00"
+    "issued_at": "2026-12-12T16:32:49+00:00"
   },
-  "hash": "13b875f484c3796e26dae0b545c0b6e6bc40f66d44fa6a3c36fe70950c70b91e",
-  "signature": "DedHhUnfKhSBecs-yCayPhuE8x4-2EhU5JJyAbEn8PfFKZw-BvMbLjYhBMx5TxvXFZphPe4FnS8lN_F08s02CA",
+  "hash": "bc77bff98444b85dd825d7705d5bce4b7442c3fc9346a49cf0fbd8d3a4a04dff",
+  "signature": "-6haJX9X-pYRnuipwnsyQH1SzrazPQqquOfv9zEWyjYElT_o2veekjS9d5QXVo00wkKkgvdwaoZLvHofJEKUAg",
   "publicKey": {
     "alg": "Ed25519",
     "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",

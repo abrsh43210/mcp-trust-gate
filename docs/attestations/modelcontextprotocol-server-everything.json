@@ -8,25 +8,31 @@
       "package": "@modelcontextprotocol/server-everything",
       "version": "2.4.1",
       "tool_count": 16,
-      "tool_surface_sha256": "e7cfb2b665e7b27272c9d958963b7555de4a4769a020b6fb64e911347ca2929d",
+      "tool_surface_sha256": "6c808257c2b4f0e8eb2f1c83a6fce99fb356b56cade10df3a75858fd80f3ca7a",
       "wellknown": "everything"
     },
     "result": {
-      "score": 65,
+      "score": 60,
       "verdict": "review",
       "counts": {
         "critical": 0,
         "high": 1,
         "medium": 0,
-        "low": 0
+        "low": 1
       }
     },
     "findings": {
-      "total": 1,
+      "total": 2,
       "by_rule": {
+        "secret_mention": 1,
         "secret_request": 1
       },
       "items": [
+        {
+          "rule": "secret_mention",
+          "severity": "low",
+          "tool": "(server instructions)"
+        },
         {
           "rule": "secret_request",
           "severity": "high",
@@ -50,17 +56,17 @@
       "network": "outbound allow-list: registry.npmjs.org"
     },
     "scan": {
-      "scan_id": "scan_2b9a63b83961",
-      "scanned_at": "2026-12-11T22:04:34+00:00"
+      "scan_id": "scan_7d7652a4a6fc",
+      "scanned_at": "2026-12-12T16:31:32+00:00"
     },
     "audit_head": {
-      "seq": 12,
-      "hash": "4d44fc49fb8993501ccc05060ba097c14e168d744fcb4e543b286a7f4765ccbe"
+      "seq": 28,
+      "hash": "658ab93cf6c2df520e9f0c58a8b8693d8bd62f40b1d39887e5b02532600dcf67"
     },
-    "issued_at": "2026-12-11T22:08:40+00:00"
+    "issued_at": "2026-12-12T16:32:48+00:00"
   },
-  "hash": "3962ae40af9501c1f227d282df874bf67fa546ed99ff5b18d25fe3aa17b611be",
-  "signature": "ChUxM11Mwyp56ALKgsUy7hFWJy5Vc-N7aKCtA7HIt187F6lHCrOk8ex6RZkcLcH88R3S3zbrzfPGMDZs39VLBA",
+  "hash": "58cb91b5228e33eadfb2ccd4f1684175c58041dd2eb12faefe33376f24a4d89c",
+  "signature": "ldUJt40DdkYyNbwvKvd31GxRH6mNghHsTWZ4hTytzAMoshfG6RlcAe5WU6wigRkrQjnjNSFFom-r3CacOoNLAg",
   "publicKey": {
     "alg": "Ed25519",
     "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",

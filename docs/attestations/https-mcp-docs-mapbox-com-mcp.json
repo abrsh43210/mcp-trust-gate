@@ -38,17 +38,17 @@
       "network": "host -> mcp-docs.mapbox.com"
     },
     "scan": {
-      "scan_id": "scan_ee0d2552cb98",
-      "scanned_at": "2026-12-11T22:08:34+00:00"
+      "scan_id": "scan_f89e989c2328",
+      "scanned_at": "2026-12-12T16:32:45+00:00"
     },
     "audit_head": {
-      "seq": 15,
-      "hash": "7987581eafd99cc200417321ba92483fe458364f3301a612da3e484ddfff6441"
+      "seq": 31,
+      "hash": "ce27c8b4d848d41c44179ecb628ce3650bbe05688884da7df63410c75ca7628f"
     },
-    "issued_at": "2026-12-11T22:08:42+00:00"
+    "issued_at": "2026-12-12T16:32:49+00:00"
   },
-  "hash": "cbb69de73c5f2302b196a6a603897461a9c0ed9573b4e91b8d3bd3368ac71e36",
-  "signature": "Ye8egMpyhp3vw2fuLUFzUngKLCSV9C8y5DadyGPCE1Mjt-V7u9dkqBDPFPpQQPvjrSuBk1D7NubEoS1_ZqOFAg",
+  "hash": "ac6f22504012f7866c513a1fb23adda9e4c5bfb168b00a64002b98c0cd4598f4",
+  "signature": "c4lfCxy9iWmn_LiHpbsuTt5vVU7k3q0jADF9EbzE1ViWZ2a9PmxtRAB5enV7Wu3yzkT68zrQhg9vj7pTwzPdBQ",
   "publicKey": {
     "alg": "Ed25519",
     "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",
