@@ -3,7 +3,7 @@
   trust-gate serve                      run the MCP server (stdio)
   trust-gate scan <spec>...             scan packages and store the reports
   trust-gate pending                    list approval requests waiting for you
-  trust-gate approve <req_id|scan_id>   approve (refused for BLOCK verdicts)
+  trust-gate approve <req_id|scan_id>   approve (interactive terminal only; refused for BLOCK/ERROR verdicts)
   trust-gate deny <req_id|scan_id>
   trust-gate approvals-ui [--port 8765]  approve/deny in a browser (127.0.0.1 only)
   trust-gate audit verify               check the audit hash chain
@@ -21,6 +21,22 @@ import json
 import sys
 
 from .store import GateError, Store, who
+
+
+def confirm_human(rep: dict, stdin=None, out=None) -> bool:
+    """Approval from the terminal needs a person at an interactive terminal who types the package name.
+
+    This keeps an agent that only has a non-interactive shell tool from approving by running the command
+    (see the threat model in the README: an agent that can drive a real TTY or edit the data folder is out of scope)."""
+    stdin = stdin or sys.stdin
+    out = out or sys.stdout
+    if not stdin.isatty():
+        print("refused: approve needs an interactive terminal (a person typing), not a script or agent", file=sys.stderr)
+        return False
+    want = str(rep.get("package") or "")
+    out.write(f"Type the package name to approve ({want}): ")
+    out.flush()
+    return stdin.readline().strip() == want
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -108,6 +124,9 @@ def main(argv: list[str] | None = None) -> int:
             rep = store.get_report(sid)
             r = rep.get("result") or {}
             print(f"{rep.get('package')} {rep.get('resolved_version')}: score {r.get('score')}, {str(r.get('verdict')).upper()}, {rep.get('tool_count')} tools")
+            if a.cmd == "approve" and not confirm_human(rep):
+                print("not approved: confirmation did not match", file=sys.stderr)
+                return 1
             rec = store.decide(sid, a.cmd, decided_by=who(), via="cli", note=a.note)
             print(f"{rec['decision']}d by {rec['decided_by']} at {rec['decided_at']}")
         elif a.cmd == "attest":

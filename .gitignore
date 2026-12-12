@@ -5,3 +5,8 @@ audit/
 node_modules/
 dist/
 *-token.txt
+*.egg-info/
+.pytest_cache/
+*.pem
+keys/
+*.lock

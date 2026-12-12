@@ -11,8 +11,8 @@ from trust_gate.store import Store
 from trust_gate.webui import make_server
 
 
-def report(verdict="safe", score=100, pkg="@demo/server", evidence="ok"):
-    return {"spec": f"npm:{pkg}", "package": pkg, "resolved_version": "1.2.3", "tool_count": 1, "tools": ["t"],
+def report(verdict="safe", score=100, pkg="@demo/server", evidence="ok", spec=None):
+    return {"spec": spec or f"npm:{pkg}", "package": pkg, "resolved_version": "1.2.3", "tool_count": 1, "tools": ["t"],
             "tool_surface_sha256": "abc", "result": {"score": score, "verdict": verdict},
             "findings": [{"rule": "hidden_instruction", "severity": "high", "tool": "t", "evidence": evidence}],
             "run": {"sandbox": "boxlite", "network": "disabled"}}
@@ -59,7 +59,7 @@ def test_token_required(ui):
 
 def test_escaping_and_approve_writes_audit(ui):
     store, port, token = ui
-    sid = store.save_report(report(pkg="@demo/<b>x</b>", evidence="<script>alert(1)</script>"))
+    sid = store.save_report(report(pkg="@demo/<b>x</b>", spec="npm:@demo/x", evidence="<script>alert(1)</script>"))
     pend = store.add_pending(sid, "test-client")
     cookie, csrf, page = login(port, token)
     assert "<script>alert(1)" not in page and "&lt;script&gt;alert(1)" in page and "&lt;b&gt;x" in page

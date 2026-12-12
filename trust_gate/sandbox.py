@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +36,23 @@ INSTALL_TIMEOUT_S = 240
 PROBE_TIMEOUT_S = 90
 
 
+_NPM_NAME = re.compile(r"^(?:@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*(?:@[A-Za-z0-9._+-]+)?$")
+_PYPI_NAME = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(?:==[A-Za-z0-9._+!-]+)?$")
+
+
+def _check_npm(name: str) -> str:
+    """npm package names only: no leading '-', no URLs, no option-looking text (stops option injection into npx)."""
+    if not _NPM_NAME.match(name):
+        raise ValueError(f"not a valid npm package name: {name!r}")
+    return name
+
+
+def _check_pypi(name: str) -> str:
+    if not _PYPI_NAME.match(name):
+        raise ValueError(f"not a valid PyPI package name: {name!r}")
+    return name
+
+
 @dataclass
 class PackageSpec:
     kind: str  # npm | pypi | dir
@@ -47,9 +65,9 @@ class PackageSpec:
         body, _, extra = spec.partition("#")
         args = [a for a in extra.split(",") if a] if extra else []
         if body.startswith("npm:"):
-            return cls("npm", body[4:], args)
+            return cls("npm", _check_npm(body[4:]), args)
         if body.startswith("pypi:"):
-            return cls("pypi", body[5:], args)
+            return cls("pypi", _check_pypi(body[5:]), args)
         if body.startswith("dir:"):
             return cls("dir", body[4:], args)
         if body.startswith("remote:"):
@@ -57,7 +75,7 @@ class PackageSpec:
         if body.startswith(("https://", "http://")):
             return cls("remote", body, [])
         if body.startswith("@") or "/" not in body:
-            return cls("npm", body, args)  # bare names default to npm, like npx
+            return cls("npm", _check_npm(body), args)  # bare names default to npm, like npx
         raise ValueError(f"unknown package spec: {spec}")
 
     @property
@@ -184,15 +202,15 @@ def parse_probe_output(stdout: str) -> dict[str, Any]:
 
 
 def _network_spec(boxlite: Any, allow_net: list[str] | None) -> tuple[Any, str]:
-    """Build BoxLite's NetworkSpec; fall back to the default network if this BoxLite lacks it."""
+    """Build BoxLite's NetworkSpec. Fails closed: if this BoxLite can't express the policy, no scan runs."""
     try:
         if allow_net is None:
             spec = boxlite.NetworkSpec(outbound=boxlite.OutboundNetworkSpec(mode="disabled"))
             return spec, "disabled (no guest network interface)"
         spec = boxlite.NetworkSpec(outbound=boxlite.OutboundNetworkSpec(mode="enabled", allow_net=list(allow_net)))
         return spec, "outbound allow-list: " + ", ".join(allow_net)
-    except Exception as e:  # older/newer API shape
-        return None, f"default network (could not build NetworkSpec: {type(e).__name__}: {e})"
+    except Exception as e:  # older/newer API shape: never fall back to an open network
+        raise RuntimeError(f"network isolation unavailable in this BoxLite ({type(e).__name__}: {e}); refusing to scan") from e
 
 
 async def _probe(box: Any, plan: Plan, server: list[str], probe_timeout_s: int) -> dict[str, Any]:
@@ -210,10 +228,8 @@ async def _probe(box: Any, plan: Plan, server: list[str], probe_timeout_s: int) 
 def _box(boxlite: Any, opts: dict[str, Any], report: dict[str, Any], key: str) -> Any:
     try:
         return boxlite.SimpleBox(**opts)
-    except TypeError as e:
-        opts.pop("network", None)
-        report[key] = f"default network (SimpleBox rejected network option: {e})"
-        return boxlite.SimpleBox(**opts)
+    except TypeError as e:  # fail closed: a box without the requested network policy is not a sandbox we trust
+        raise RuntimeError(f"BoxLite rejected the network policy ({e}); refusing to scan") from e
 
 
 async def run_in_box(spec: PackageSpec | str, probe_timeout_s: int = PROBE_TIMEOUT_S, offline_check: bool = True) -> dict[str, Any]:

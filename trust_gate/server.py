@@ -74,14 +74,24 @@ def create_server(store: Store | None = None, wellknown: WellknownClient | None 
         """Test-run an MCP server in a BoxLite micro-VM and score its tools. `target` is a package
         (npm:@scope/name, pypi:name), an https:// MCP endpoint (tools read over HTTP, not sandboxed)
         or a Wellknown handle. Writes a report and an audit line."""
-        spec = target
-        if ":" not in target and not target.startswith("@"):
-            rec = await asyncio.to_thread(wk.get_agent, target)
+        spec = target.strip()
+        if spec.startswith("dir:"):
+            return {"error": "local folders can only be scanned by a person with the CLI (trust-gate scan dir:...), not by the agent"}
+        if ":" not in spec and not spec.startswith("@"):
+            try:
+                rec = await asyncio.to_thread(wk.get_agent, spec)
+            except Exception as e:
+                return {"error": f"'{spec}' is not a Wellknown handle I could look up ({type(e).__name__}). "
+                                 "Use npm:<package>, pypi:<package> or an https:// MCP endpoint."}
             eps = [str(e.get("url", "")) for e in (rec.get("declared") or {}).get("endpoints") or []]
             pkgs = [u for u in eps if u.startswith(("npm:", "pypi:"))] or [u for u in eps if u.startswith("https://")]
             if not pkgs:
                 return {"error": f"Wellknown record {target} has no npm/pypi package or https endpoint to scan"}
             spec = pkgs[0]
+        try:
+            scan_mod.PackageSpec.parse(spec)
+        except ValueError as e:
+            return {"error": f"{e}. Use npm:<package>, pypi:<package>, an https:// MCP endpoint or a Wellknown handle."}
         rep = await asyncio.to_thread(scan_mod.scan_one, spec, wk, False, runner)
         scan_id = store.save_report(rep)
         rep["scan_id"] = scan_id
@@ -106,10 +116,12 @@ def create_server(store: Store | None = None, wellknown: WellknownClient | None 
         res = rep.get("result") or {}
         client = getattr(getattr(ctx.session, "client_params", None), "clientInfo", None)
         client_name = getattr(client, "name", None) or "unknown client"
-        if res.get("verdict") == "block":
+        if res.get("verdict") in ("block", "error"):
+            reason = ("verdict is block" if res.get("verdict") == "block"
+                      else "the scan did not complete (verdict error), so nothing was checked")
             store.audit.append("connection_refused", {"scan_id": scan_id, "package": rep.get("package"),
-                                                      "reason": "verdict is block", "requested_via": client_name})
-            return {"status": "refused", "reason": f"BLOCK verdict (score {res.get('score')}); it cannot be approved.",
+                                                      "reason": reason, "requested_via": client_name})
+            return {"status": "refused", "reason": f"{reason} (score {res.get('score')}); it cannot be approved.",
                     "top_findings": _top_findings(rep)}
         ok, why = store.approval_status(rep)
         if ok:
@@ -124,7 +136,8 @@ def create_server(store: Store | None = None, wellknown: WellknownClient | None 
                 f"Exact config: {cfg}",
             ])
             answer = await ctx.elicit(message=msg, schema=ConnectDecision)
-            who_ = f"human via MCP elicitation in {client_name}"
+            # Recorded as the client reported it: Trust Gate can't prove a person (not an auto-answering client) replied.
+            who_ = f"elicitation answer from client {client_name}"
             if answer.action == "accept" and answer.data and answer.data.approve:
                 rec = store.decide(scan_id, "approve", who_, "elicitation")
                 return {"status": "approved", "decided_by": rec["decided_by"], "decided_at": rec["decided_at"]}

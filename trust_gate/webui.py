@@ -66,8 +66,11 @@ def render(store: Store, csrf: str, flash: str = "", flash_ok: bool = True) -> s
         res = rep.get("result") or {}
         verdict = res.get("verdict")
         color = VERDICT_COLOR.get(verdict, "#57606a")
-        cfg = json.dumps(install_config(rep), indent=2)
-        block = verdict == "block"
+        try:
+            cfg = json.dumps(install_config(rep), indent=2)
+        except (GateError, ValueError) as ex:
+            cfg = f"(no config can be issued: {ex})"
+        block = verdict in ("block", "error")
         cards.append(f"""
 <div class="card">
   <div class="top"><div><div class="name">{e(rep.get('package') or rep.get('spec'))}</div>

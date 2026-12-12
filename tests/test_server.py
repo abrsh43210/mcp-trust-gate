@@ -87,8 +87,21 @@ def test_block_is_refused_and_cannot_be_approved(tmp_path):
     assert call(srv, "get_connection_config", {"scan_id": scan["scan_id"]})["status"] == "not_approved"
 
 
-def test_no_config_before_approval_then_config_after_cli_approval(tmp_path):
+class FakeTTY:
+    """A person at a terminal who types the given line."""
+    def __init__(self, line):
+        self.line = line
+
+    def isatty(self):
+        return True
+
+    def readline(self):
+        return self.line + "\n"
+
+
+def test_no_config_before_approval_then_config_after_cli_approval(tmp_path, monkeypatch):
     store, _, srv = make(tmp_path)
+    monkeypatch.setattr("sys.stdin", FakeTTY("good-server"))
     scan = call(srv, "scan_server", {"target": "npm:good-server"})
     assert scan["verdict"] == "safe"
     assert call(srv, "get_connection_config", {"scan_id": scan["scan_id"]})["status"] == "not_approved"

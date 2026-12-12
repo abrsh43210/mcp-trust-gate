@@ -74,6 +74,10 @@ def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False
     report["tool_surface_sha256"] = hashlib.sha256(json.dumps(tools, sort_keys=True).encode()).hexdigest()
     report["findings"] = findings
     report["result"] = checks.score(findings)
+    if not probe.get("ok") or not tools or (spec.kind in ("npm", "pypi") and not report["resolved_version"]):
+        # Nothing was actually checked: never let a failed scan look approvable.
+        report["result"] = {**report["result"], "score": 0, "verdict": "error",
+                            "reason": "the scan did not complete, so the server's tools were not checked"}
     return report
 
 
@@ -94,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"--- scanning {s}", flush=True)
         rep = scan_one(s, client, local=a.local)
         path = out / f"{slug(rep['spec'])}.json"
-        path.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
+        path.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8", errors="backslashreplace")
         file_hash = hashlib.sha256(path.read_bytes()).hexdigest()
         audit.append("scan", {"spec": rep["spec"], "report": path.name, "report_sha256": file_hash,
                               "tool_surface_sha256": rep["tool_surface_sha256"], **rep["result"]})
