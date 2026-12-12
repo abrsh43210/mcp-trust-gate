@@ -1,6 +1,6 @@
 {
   "spec": "https://mcp-docs.mapbox.com/mcp",
-  "scanned_at": "2026-12-11T18:52:54+00:00",
+  "scanned_at": "2026-12-12T16:34:31+00:00",
   "wellknown": {
     "found": true,
     "handle": "mcp-docs-server",
@@ -10,7 +10,7 @@
     "package": "npm:@mapbox/mcp-docs-server",
     "remote_url": "https://mcp-docs.mapbox.com/mcp",
     "status": "live",
-    "status_reason": "Responded 6h ago.",
+    "status_reason": "Responded 13h ago.",
     "summary": "AI access to Mapbox docs, API references, style specs, and guides. No token required.",
     "declared_tools": null,
     "observed_tools": [
@@ -47,6 +47,7 @@
           "listChanged": true
         }
       },
+      "instructions": null,
       "tools": [
         {
           "name": "get_document_tool",
@@ -141,7 +142,7 @@
       ],
       "stderr": "",
       "error": null,
-      "elapsed_ms": 1806
+      "elapsed_ms": 3926
     }
   },
   "package": "https://mcp-docs.mapbox.com/mcp",

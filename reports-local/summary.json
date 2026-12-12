@@ -3,9 +3,9 @@
     {
       "spec": "npm:@modelcontextprotocol/server-everything#stdio",
       "tools": 16,
-      "score": 65,
+      "score": 60,
       "verdict": "review",
-      "findings": 1,
+      "findings": 2,
       "network": "outbound allow-list: registry.npmjs.org",
       "offline_same_surface": true,
       "wellknown": "everything"
@@ -21,7 +21,7 @@
       "wellknown": "modelcontextprotocol-memory"
     },
     {
-      "spec": "dir:fixtures/poisoned-server",
+      "spec": "dir:poisoned-server",
       "tools": 2,
       "score": 0,
       "verdict": "block",

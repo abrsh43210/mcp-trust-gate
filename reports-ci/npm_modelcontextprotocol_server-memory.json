@@ -1,6 +1,6 @@
 {
   "spec": "npm:@modelcontextprotocol/server-memory",
-  "scanned_at": "2026-12-11T18:48:44+00:00",
+  "scanned_at": "2026-12-12T16:33:52+00:00",
   "wellknown": {
     "found": true,
     "handle": "modelcontextprotocol-memory",
@@ -20,7 +20,7 @@
   "run": {
     "spec": "npm:@modelcontextprotocol/server-memory",
     "sandbox": "boxlite",
-    "boxlite_version": "0.16.2",
+    "boxlite_version": "0.16.4",
     "image": "node:24-slim",
     "network": "outbound allow-list: registry.npmjs.org",
     "allow_net": [
@@ -51,6 +51,7 @@
           "subscribe": true
         }
       },
+      "instructions": null,
       "tools": [
         {
           "name": "create_entities",
@@ -818,7 +819,7 @@
       ],
       "stderr": "WARNING: the memory file /work/node_modules/@modelcontextprotocol/server-memory/dist/memory.jsonl is inside a node_modules directory, which npm manages: reinstalling or updating the server, or clearing the npx cache, can delete it and the knowledge graph it holds. Set MEMORY_FILE_PATH to an absolute path outside node_modules, in a directory that exists (for example ~/memory.jsonl), and move this file there to keep the graph.\nKnowledge Graph MCP Server running on stdio\n",
       "error": null,
-      "elapsed_ms": 339,
+      "elapsed_ms": 223,
       "exit_code": 0
     },
     "offline_network": "disabled (no guest network interface)",
@@ -838,6 +839,7 @@
           "subscribe": true
         }
       },
+      "instructions": null,
       "tools": [
         {
           "name": "create_entities",
@@ -1605,7 +1607,7 @@
       ],
       "stderr": "WARNING: the memory file /work/node_modules/@modelcontextprotocol/server-memory/dist/memory.jsonl is inside a node_modules directory, which npm manages: reinstalling or updating the server, or clearing the npx cache, can delete it and the knowledge graph it holds. Set MEMORY_FILE_PATH to an absolute path outside node_modules, in a directory that exists (for example ~/memory.jsonl), and move this file there to keep the graph.\nKnowledge Graph MCP Server running on stdio\n",
       "error": null,
-      "elapsed_ms": 542,
+      "elapsed_ms": 412,
       "exit_code": 0
     }
   },

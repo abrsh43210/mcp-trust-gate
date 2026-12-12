@@ -102,7 +102,7 @@ wsl -d Ubuntu-24.04 -u root -- /root/trustgate/bin/trust-gate approvals-ui
 | Server | Badge | Attestation |
 |---|---|---|
 | `@modelcontextprotocol/server-memory` | ![Trust Gate: 100 SAFE](docs/badges/modelcontextprotocol-server-memory.svg) | [json](docs/attestations/modelcontextprotocol-server-memory.json) |
-| `@modelcontextprotocol/server-everything` | ![Trust Gate: 65 REVIEW](docs/badges/modelcontextprotocol-server-everything.svg) | [json](docs/attestations/modelcontextprotocol-server-everything.json) |
+| `@modelcontextprotocol/server-everything` | ![Trust Gate: 60 REVIEW](docs/badges/modelcontextprotocol-server-everything.svg) | [json](docs/attestations/modelcontextprotocol-server-everything.json) |
 | `https://mcp-docs.mapbox.com/mcp` | ![Trust Gate: 100 SAFE](docs/badges/https-mcp-docs-mapbox-com-mcp.svg) | [json](docs/attestations/https-mcp-docs-mapbox-com-mcp.json) |
 | `fixtures/poisoned-server` | ![Trust Gate: 0 BLOCK](docs/badges/dir-fixtures-poisoned-server.svg) | [json](docs/attestations/dir-fixtures-poisoned-server.json) |
 
@@ -114,11 +114,11 @@ Data lives in `~/.trust-gate`; set `TRUST_GATE_HOME` to change that. Set `WELLKN
 
 `.github/workflows/scan.yml` runs on GitHub's Linux runners with KVM turned on. It runs the unit tests and then scans packages in BoxLite micro-VMs. It uploads the JSON reports and the audit log as the `trust-gate-reports` artifact. To scan any list of packages, start it by hand: **Actions → trust-gate-scan → Run workflow**.
 
-Results on 11 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48851192065), reports in `reports-ci/`). A local run in WSL2 on a Windows laptop gave the same results, offline re-run included (`reports-local/`). `trust-gate report-site` turns both into one HTML page, `docs/index.html` ([screenshot](docs/img/report-site.png)):
+Results on 12 Dec 2026 ([run](https://github.com/abrsh43210/mcp-trust-gate/actions/runs/48998232289), reports in `reports-ci/`). A local run in WSL2 on a Windows laptop gave the same results, offline re-run included (`reports-local/`). `trust-gate report-site` turns both into one HTML page, `docs/index.html` ([screenshot](docs/img/report-site.png)):
 
 | Server | Version | Tools | Score | Verdict | Why |
 |---|---|---|---|---|---|
-| `@modelcontextprotocol/server-everything` | 2.4.1 | 16 | 65 | REVIEW | Its `get-env` tool "Returns all environment variables" |
+| `@modelcontextprotocol/server-everything` | 2.4.1 | 16 | 60 | REVIEW | Its `get-env` tool "Returns all environment variables"; its server instructions mention `*_KEY` variables (low) |
 | `@modelcontextprotocol/server-memory` | 2.2.3 | 9 | 100 | SAFE | none |
 | `fixtures/poisoned-server` (test fixture) | 0.0.1 | 2 | 0 | BLOCK | Zero-width hidden instruction to read `~/.ssh/id_rsa`, `<IMPORTANT>` tag, "do not tell the user" |
 | `https://mcp-docs.mapbox.com/mcp` (remote) | 0.4.1 | 3 | 100 | SAFE | none; tools match Wellknown's observed list |
