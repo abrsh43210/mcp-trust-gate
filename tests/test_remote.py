@@ -97,3 +97,35 @@ def test_auth_required_is_reported():
     finally:
         srv.shutdown()
     assert not r["ok"] and "authentication" in r["error"]
+
+
+class RedirectHandler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        self.send_response(302)
+        self.send_header("Location", "http://127.0.0.1:1/latest/meta-data/")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+
+def test_redirects_are_not_followed():
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), RedirectHandler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        out = probe_http(f"http://127.0.0.1:{srv.server_address[1]}/mcp", timeout=5, allow_private=True)
+        assert not out["ok"] and "redirect" in out["error"]
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_cgnat_and_documentation_ranges_refused(monkeypatch):
+    import socket
+
+    for addr in ("100.64.1.2", "192.0.2.10", "169.254.169.254", "10.0.0.1"):
+        monkeypatch.setattr(socket, "getaddrinfo", lambda *a, _ip=addr, **k: [(2, 1, 6, "", (_ip, 443))])
+        with pytest.raises(RemoteError, match="non-public"):
+            check_url("https://example.test/mcp")

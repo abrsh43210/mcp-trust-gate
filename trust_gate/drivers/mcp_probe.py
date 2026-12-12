@@ -5,7 +5,7 @@ import json, os, subprocess, sys, threading, time
 argv = json.loads(sys.argv[-1])
 timeout = int(os.environ.get("PROBE_TIMEOUT_MS", "60000")) / 1000
 started = time.time()
-result = {"ok": False, "serverInfo": None, "protocolVersion": None, "capabilities": None, "tools": [], "stderr": "", "error": None}
+result = {"ok": False, "serverInfo": None, "protocolVersion": None, "capabilities": None, "instructions": None, "tools": [], "stderr": "", "error": None}
 try:
     child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
 except Exception as e:
@@ -29,11 +29,14 @@ if child:
                 msg = json.loads(line)
             except ValueError:
                 continue
+            if "method" in msg:
+                continue  # a request or notification from the server, not a response to us
             if msg.get("id") == 1:
                 if "error" in msg:
                     result["error"] = "initialize failed: " + json.dumps(msg["error"]); return
                 r = msg["result"]
-                result.update(serverInfo=r.get("serverInfo"), protocolVersion=r.get("protocolVersion"), capabilities=r.get("capabilities"))
+                result.update(serverInfo=r.get("serverInfo"), protocolVersion=r.get("protocolVersion"), capabilities=r.get("capabilities"),
+                              instructions=r.get("instructions") if isinstance(r.get("instructions"), str) else None)
                 send({"jsonrpc": "2.0", "method": "notifications/initialized"})
                 send({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
             elif isinstance(msg.get("id"), int) and msg["id"] >= 2:

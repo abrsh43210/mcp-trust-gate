@@ -55,7 +55,8 @@ def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False
     tools = probe.get("tools") or []
     wk = report.get("wellknown") or {}
     declared = wk.get("declared_tools") or wk.get("observed_tools")
-    findings = checks.scan_tools(tools, declared)
+    instructions = probe.get("instructions")
+    findings = checks.scan_tools(tools, declared, instructions)
     findings.extend(checks.check_network_behaviour(probe, report["run"].get("offline_probe"), report["run"].get("allow_net")))
     off = report["run"].get("offline_probe")
     if off is not None:
@@ -71,7 +72,11 @@ def scan_one(spec_text: str, client: WellknownClient | None, local: bool = False
     report["resolved_version"] = report["run"].get("resolved_version")
     report["tool_count"] = len(tools)
     report["tools"] = [t.get("name") for t in tools]
-    report["tool_surface_sha256"] = hashlib.sha256(json.dumps(tools, sort_keys=True).encode()).hexdigest()
+    if instructions:
+        report["server_instructions"] = instructions
+    # The surface the model sees: tools, plus the server's instructions when it sends any.
+    surface: Any = {"tools": tools, "instructions": instructions} if instructions else tools
+    report["tool_surface_sha256"] = hashlib.sha256(json.dumps(surface, sort_keys=True).encode()).hexdigest()
     report["findings"] = findings
     report["result"] = checks.score(findings)
     if not probe.get("ok") or not tools or (spec.kind in ("npm", "pypi") and not report["resolved_version"]):

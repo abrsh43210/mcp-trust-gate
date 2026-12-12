@@ -4,7 +4,7 @@ const { spawn } = require("child_process");
 const argv = JSON.parse(process.argv[process.argv.length - 1]);
 const timeoutMs = Number(process.env.PROBE_TIMEOUT_MS || 60000);
 const started = Date.now();
-const result = { ok: false, serverInfo: null, protocolVersion: null, capabilities: null, tools: [], stderr: "", error: null };
+const result = { ok: false, serverInfo: null, protocolVersion: null, capabilities: null, instructions: null, tools: [], stderr: "", error: null };
 let done = false;
 const child = spawn(argv[0], argv.slice(1), { stdio: ["pipe", "pipe", "pipe"] });
 function finish(err) {
@@ -33,11 +33,13 @@ child.stdout.on("data", (d) => {
     if (!line) continue;
     let msg;
     try { msg = JSON.parse(line); } catch (e) { continue; }
+    if (msg.method) continue; // a request or notification from the server, not a response to us
     if (msg.id === 1) {
       if (msg.error) return finish("initialize failed: " + JSON.stringify(msg.error));
       result.serverInfo = msg.result.serverInfo || null;
       result.protocolVersion = msg.result.protocolVersion || null;
       result.capabilities = msg.result.capabilities || null;
+      result.instructions = typeof msg.result.instructions === "string" ? msg.result.instructions : null;
       send({ jsonrpc: "2.0", method: "notifications/initialized" });
       send({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
     } else if (typeof msg.id === "number" && msg.id >= 2) {
