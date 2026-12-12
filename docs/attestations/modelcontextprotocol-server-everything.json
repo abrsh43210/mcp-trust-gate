@@ -1,0 +1,75 @@
+{
+  "body": {
+    "version": "1",
+    "type": "trust-gate.scan-attestation",
+    "statement": "Trust Gate scanned this package version and recorded this result. This is not an approval to connect.",
+    "subject": {
+      "spec": "npm:@modelcontextprotocol/server-everything#stdio",
+      "package": "@modelcontextprotocol/server-everything",
+      "version": "2.4.1",
+      "tool_count": 16,
+      "tool_surface_sha256": "6c808257c2b4f0e8eb2f1c83a6fce99fb356b56cade10df3a75858fd80f3ca7a",
+      "wellknown": "everything"
+    },
+    "result": {
+      "score": 60,
+      "verdict": "review",
+      "counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 1
+      }
+    },
+    "findings": {
+      "total": 2,
+      "by_rule": {
+        "secret_mention": 1,
+        "secret_request": 1
+      },
+      "items": [
+        {
+          "rule": "secret_mention",
+          "severity": "low",
+          "tool": "(server instructions)"
+        },
+        {
+          "rule": "secret_request",
+          "severity": "high",
+          "tool": "get-env"
+        }
+      ]
+    },
+    "behaviour": {
+      "offline_same_surface": true,
+      "offline_tools": 16,
+      "network_attempts": 0
+    },
+    "scanner": {
+      "name": "mcp-trust-gate",
+      "version": "0.1.0"
+    },
+    "sandbox": {
+      "kind": "boxlite",
+      "boxlite_version": "0.16.2",
+      "image": "node:24-slim",
+      "network": "outbound allow-list: registry.npmjs.org"
+    },
+    "scan": {
+      "scan_id": "scan_7d7652a4a6fc",
+      "scanned_at": "2026-12-12T16:31:32+00:00"
+    },
+    "audit_head": {
+      "seq": 28,
+      "hash": "658ab93cf6c2df520e9f0c58a8b8693d8bd62f40b1d39887e5b02532600dcf67"
+    },
+    "issued_at": "2026-12-12T16:32:48+00:00"
+  },
+  "hash": "58cb91b5228e33eadfb2ccd4f1684175c58041dd2eb12faefe33376f24a4d89c",
+  "signature": "ldUJt40DdkYyNbwvKvd31GxRH6mNghHsTWZ4hTytzAMoshfG6RlcAe5WU6wigRkrQjnjNSFFom-r3CacOoNLAg",
+  "publicKey": {
+    "alg": "Ed25519",
+    "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",
+    "keyId": "tg_521ea82106eb7093"
+  }
+}

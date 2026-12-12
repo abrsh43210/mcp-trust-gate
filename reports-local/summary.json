@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "spec": "npm:@modelcontextprotocol/server-everything#stdio",
+      "tools": 16,
+      "score": 60,
+      "verdict": "review",
+      "findings": 2,
+      "network": "outbound allow-list: registry.npmjs.org",
+      "offline_same_surface": true,
+      "wellknown": "everything"
+    },
+    {
+      "spec": "npm:@modelcontextprotocol/server-memory",
+      "tools": 9,
+      "score": 100,
+      "verdict": "safe",
+      "findings": 0,
+      "network": "outbound allow-list: registry.npmjs.org",
+      "offline_same_surface": true,
+      "wellknown": "modelcontextprotocol-memory"
+    },
+    {
+      "spec": "dir:poisoned-server",
+      "tools": 2,
+      "score": 0,
+      "verdict": "block",
+      "findings": 6,
+      "network": "disabled (no guest network interface)",
+      "offline_same_surface": null,
+      "wellknown": null
+    },
+    {
+      "spec": "https://mcp-docs.mapbox.com/mcp",
+      "tools": 3,
+      "score": 100,
+      "verdict": "safe",
+      "findings": 0,
+      "network": "host -> mcp-docs.mapbox.com",
+      "offline_same_surface": null,
+      "wellknown": "mcp-docs-server"
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "detail": "4 record(s) verified"
+  }
+}

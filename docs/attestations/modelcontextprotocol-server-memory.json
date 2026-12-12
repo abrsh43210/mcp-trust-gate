@@ -1,0 +1,61 @@
+{
+  "body": {
+    "version": "1",
+    "type": "trust-gate.scan-attestation",
+    "statement": "Trust Gate scanned this package version and recorded this result. This is not an approval to connect.",
+    "subject": {
+      "spec": "npm:@modelcontextprotocol/server-memory",
+      "package": "@modelcontextprotocol/server-memory",
+      "version": "2.2.3",
+      "tool_count": 9,
+      "tool_surface_sha256": "c05d47707c45d4924169a7501fe7bf24c09818071037f76c4194d945235275f0",
+      "wellknown": "modelcontextprotocol-memory"
+    },
+    "result": {
+      "score": 100,
+      "verdict": "safe",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    "findings": {
+      "total": 0,
+      "by_rule": {},
+      "items": []
+    },
+    "behaviour": {
+      "offline_same_surface": true,
+      "offline_tools": 9,
+      "network_attempts": 0
+    },
+    "scanner": {
+      "name": "mcp-trust-gate",
+      "version": "0.1.0"
+    },
+    "sandbox": {
+      "kind": "boxlite",
+      "boxlite_version": "0.16.2",
+      "image": "node:24-slim",
+      "network": "outbound allow-list: registry.npmjs.org"
+    },
+    "scan": {
+      "scan_id": "scan_862ef8f4c064",
+      "scanned_at": "2026-12-12T16:32:22+00:00"
+    },
+    "audit_head": {
+      "seq": 29,
+      "hash": "0a3362d639001a682bddb7361f2acc4148cd8b37f9ddc21950ab2a7354bf7170"
+    },
+    "issued_at": "2026-12-12T16:32:49+00:00"
+  },
+  "hash": "bc77bff98444b85dd825d7705d5bce4b7442c3fc9346a49cf0fbd8d3a4a04dff",
+  "signature": "-6haJX9X-pYRnuipwnsyQH1SzrazPQqquOfv9zEWyjYElT_o2veekjS9d5QXVo00wkKkgvdwaoZLvHofJEKUAg",
+  "publicKey": {
+    "alg": "Ed25519",
+    "key": "AWwGMghlxSueXQ4H33dU3my1r-3pxjkLqvHgPPqiT4k",
+    "keyId": "tg_521ea82106eb7093"
+  }
+}

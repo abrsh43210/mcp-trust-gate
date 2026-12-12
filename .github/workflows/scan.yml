@@ -1,0 +1,50 @@
+name: trust-gate-scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Space-separated specs: npm:<pkg>[#args], pypi:<pkg>, dir:<path>"
+        required: false
+        default: "npm:@modelcontextprotocol/server-everything#stdio npm:@modelcontextprotocol/server-memory dir:fixtures/poisoned-server https://mcp-docs.mapbox.com/mcp"
+  push:
+    paths: ["trust_gate/**", "tests/**", ".github/workflows/scan.yml", "pyproject.toml"]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PACKAGES: ${{ github.event.inputs.packages || 'npm:@modelcontextprotocol/server-everything#stdio npm:@modelcontextprotocol/server-memory dir:fixtures/poisoned-server https://mcp-docs.mapbox.com/mcp' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          pip install -e ".[sandbox,dev]"
+          python -c "import boxlite; print('boxlite', getattr(boxlite, '__version__', 'unknown'))"
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      - name: Scan in BoxLite micro-VMs
+        run: python -m trust_gate.scan --out reports $PACKAGES
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trust-gate-reports
+          path: reports/
+          if-no-files-found: warn

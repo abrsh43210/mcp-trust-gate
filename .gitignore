@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.env
+audit/
+node_modules/
+dist/
+*-token.txt
+*.egg-info/
+.pytest_cache/
+*.pem
+keys/
+*.lock
+*.lock
