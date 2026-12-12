@@ -6,7 +6,7 @@ from trust_gate.audit import GENESIS, AuditLog
 def test_chain_links_and_verifies(tmp_path):
     log = AuditLog(tmp_path / "audit.jsonl")
     a = log.append("scan", {"spec": "npm:x", "verdict": "safe"})
-    b = log.append("approve", {"spec": "npm:x", "by": "abe"})
+    b = log.append("approve", {"spec": "npm:x", "by": "tester"})
     assert a["prev_hash"] == GENESIS and b["prev_hash"] == a["hash"] and b["seq"] == 2
     assert log.verify() == (True, None, "2 record(s) verified")
 

@@ -1,6 +1,6 @@
 # Trust Gate on Wellknown: plan
 
-This plan comes from reading Wellknown's public docs on 12 Dec 2026 (`/llms.txt`, `/docs/records`, `/docs/submit`, `/docs/claim`, `/docs/receipts`, `/openapi.json`, `/agents/everything/claim.json`). Nothing has been submitted, claimed or published. Every outward step below waits for abe's yes.
+This plan comes from reading Wellknown's public docs on 12 Dec 2026 (`/llms.txt`, `/docs/records`, `/docs/submit`, `/docs/claim`, `/docs/receipts`, `/openapi.json`, `/agents/everything/claim.json`). Each step below is an outward action and is done by the maintainer, not by Trust Gate itself.
 
 ## What a record holds
 
@@ -55,7 +55,7 @@ The target must be a domain or repo the record already points at, so a claim can
   - the package published to PyPI (`package_pypi`, `uvx mcp-trust-gate`), or
   - a public report page (for example GitHub Pages) for the homepage.
 
-## Proposed steps (each needs abe's yes)
+## Roadmap
 
 | # | Step | Outward effect |
 |---|---|---|
@@ -63,7 +63,7 @@ The target must be a domain or repo the record already points at, so a claim can
 | 2 | (Optional) Turn on GitHub Pages for `docs/` | Report page and badges at a public URL |
 | 3 | Submit Trust Gate's own manifest: kind `mcp_server`, repository, homepage, endpoint `package_pypi` (only if step 4 happens) or the repo, tags `security`, `mcp`, `sandbox` | Creates an unverified public Wellknown record |
 | 4 | (Optional) Publish to PyPI as `mcp-trust-gate` | Public package |
-| 5 | Claim the record with `github_owner` or `repo_file` (commit `.wellknown-verify`) | Makes abe the verified owner; returns a `wk_live_` key to keep secret |
+| 5 | Claim the record with `github_owner` or `repo_file` (commit `.wellknown-verify`) | Makes the maintainer the verified owner; returns a `wk_live_` key to keep secret |
 | 6 | Attach the attestation public key (`docs/attestations/public-key.json`, keyId `tg_521ea82106eb7093`) to the claimed record | Lets anyone verify Trust Gate attestations against Wellknown |
 | 7 | (Optional, ask first) File scans as signed receipts | Scan counts appear on Trust Gate's Wellknown profile |
 
